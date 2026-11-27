@@ -1,0 +1,2282 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sóng Mặt Nước - Vật Lí 11 | Mô Phỏng & Ôn Tập Tương Tác</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- MathJax for Mathematical Formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        tealwave: {
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom range slider styling (horizontal sliders) */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            background: #bae6fd;
+            height: 0.5rem;
+            border-radius: 9999px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -4.5px;
+            background-color: #0284c7;
+            height: 1.1rem;
+            width: 1.1rem;
+            border-radius: 9999px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background-color: #0369a1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Vertical sliders for PhET control panel (cross-browser reliable) */
+        .phet-vslider-wrap {
+            width: 36px;
+            height: 116px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        input[type=range].phet-vslider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 110px;
+            height: 28px;
+            flex-shrink: 0;
+            margin: 0;
+            background: transparent;
+            transform: rotate(-90deg);
+            cursor: pointer;
+            touch-action: none;
+        }
+        input[type=range].phet-vslider::-webkit-slider-runnable-track {
+            width: 110px;
+            height: 8px;
+            background: linear-gradient(90deg, #cbd5e1 0%, #7dd3fc 100%);
+            border-radius: 999px;
+            border: 1px solid #64748b;
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.2);
+        }
+        input[type=range].phet-vslider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            margin-top: -7px;
+            border-radius: 9999px;
+            background-color: #0284c7;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.35);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type=range].phet-vslider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background-color: #0369a1;
+        }
+        input[type=range].phet-vslider::-moz-range-track {
+            width: 110px;
+            height: 8px;
+            background: linear-gradient(90deg, #cbd5e1 0%, #7dd3fc 100%);
+            border-radius: 999px;
+            border: 1px solid #64748b;
+        }
+        input[type=range].phet-vslider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            background-color: #0284c7;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.35);
+        }
+
+        .phet-panel {
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 1.5px solid #94a3b8;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-ocean-200 selection:text-ocean-900">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-gradient-to-r from-ocean-900 via-ocean-800 to-tealwave-700 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white/15 p-2 rounded-xl backdrop-blur-sm border border-white/20">
+                        <i class="fa-solid fa-water text-ocean-300 text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight block leading-none">SÓNG MẶT NƯỚC</span>
+                        <span class="text-xs text-ocean-200 font-medium">Vật lí 11 • Chương Sóng Cơ</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2">
+                    <a href="#mo-phong" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/15 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-wave-square text-ocean-300"></i> Mô phỏng
+                    </a>
+                    <a href="#tham-so" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/15 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-table-list text-ocean-300"></i> Tham số & Biến số
+                    </a>
+                    <a href="#ly-thuyet" class="px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/15 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open text-ocean-300"></i> Tóm tắt Lý thuyết
+                    </a>
+                    <a href="#bai-tap" class="px-3 py-2 rounded-lg text-sm font-medium bg-tealwave-600 hover:bg-tealwave-500 shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i> Câu hỏi Củng cố
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-ocean-100 hover:bg-white/15 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ocean-900 border-t border-ocean-700 px-4 pt-2 pb-4 space-y-1">
+            <a href="#mo-phong" class="block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-ocean-800">1. Mô phỏng trực quan</a>
+            <a href="#tham-so" class="block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-ocean-800">2. Tham số & Biến số</a>
+            <a href="#ly-thuyet" class="block px-3 py-2.5 rounded-lg text-base font-medium hover:bg-ocean-800">3. Tóm tắt Lý thuyết</a>
+            <a href="#bai-tap" class="block px-3 py-2.5 rounded-lg text-base font-medium bg-tealwave-600 text-white">4. Câu hỏi Củng cố</a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative bg-gradient-to-b from-ocean-900 to-ocean-700 text-white py-10 sm:py-14 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#ffffff" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-ocean-800/80 border border-ocean-400/40 text-ocean-200 text-xs font-semibold tracking-wider uppercase mb-3">
+                Chương II • Sóng Cơ Học • Vật Lí Lớp 11
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
+                Khám Phá Hiện Tượng <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-200">Sóng Mặt Nước</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-ocean-100 text-base sm:text-lg leading-relaxed">
+                Trực quan hóa sự lan truyền sóng ngang, quỹ đạo phần tử nước, hiện tượng giao thoa hai nguồn kết hợp cùng hệ thống lý thuyết và bài tập chuẩn chương trình GDPT 2018.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+        <!-- ===================================================================== -->
+        <!-- PHẦN 1: MÔ PHỎNG TRỰC QUAN TƯƠNG TÁC (HTML5 CANVAS)                   -->
+        <!-- ===================================================================== -->
+        <section id="mo-phong" class="scroll-mt-20">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-ocean-600 font-bold text-sm uppercase tracking-wider mb-1">
+                        <span class="w-6 h-6 rounded-full bg-ocean-100 flex items-center justify-center text-ocean-700">1</span>
+                        Phòng thí nghiệm ảo
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Mô Phỏng Trực Quan Sóng Mặt Nước</h2>
+                </div>
+
+                <!-- 3-Tab Mode Switcher -->
+                <div class="inline-flex flex-wrap rounded-xl bg-ocean-100 p-1.5 border border-ocean-200 self-start lg:self-auto gap-1">
+                    <button id="btn-mode-phet" onclick="setSimulationMode('phet')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-ocean-600 text-white shadow flex items-center gap-1.5">
+                        <i class="fa-solid fa-faucet-drip"></i>Vòi nước PhET
+                    </button>
+                    <button id="btn-mode-single" onclick="setSimulationMode('single')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-ocean-800 hover:bg-ocean-200/70 flex items-center gap-1.5">
+                        <i class="fa-solid fa-water"></i>Sóng đơn (Mặt cắt)
+                    </button>
+                    <button id="btn-mode-interference" onclick="setSimulationMode('interference')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-ocean-800 hover:bg-ocean-200/70 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullseye"></i>Giao thoa 2 nguồn
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- MODE 1: PHET WATER FAUCET RIPPLE TANK SIMULATION                  -->
+            <!-- ================================================================= -->
+            <div id="phet-simulation-container" class="bg-[#e8eff7] rounded-2xl shadow-lg border-2 border-slate-300 overflow-hidden select-none">
+                <!-- PhET Top Info Banner -->
+                <div class="bg-slate-900 text-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 text-xs sm:text-sm">
+                    <div class="flex items-center gap-2 font-medium">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" id="phet-status-dot"></span>
+                        <span>Mô phỏng Bể Gợn Sóng PhET — Nhấn nút <strong>xanh lá trên vòi nước</strong> để nhỏ giọt tạo sóng</span>
+                    </div>
+                    <div class="text-xs text-cyan-300 font-semibold">
+                        <i class="fa-solid fa-hand-pointer mr-1"></i>Kéo thả các dụng cụ đo ở góc phải vào bể nước để đo đạc
+                    </div>
+                </div>
+
+                <!-- Main PhET Interactive Stage -->
+                <div id="phet-stage" class="relative w-full min-h-[480px] sm:min-h-[540px] p-3 sm:p-5 flex flex-col lg:flex-row items-center justify-between gap-4 bg-gradient-to-b from-[#edf3fa] to-[#dce6f2]">
+                    
+                    <!-- Left Controls: Wave Mode Icons (Continuous vs Single Pulse) -->
+                    <div class="flex lg:flex-col items-center gap-3 z-20 self-start lg:self-center">
+                        <div class="phet-panel p-2 rounded-xl flex lg:flex-col gap-2" title="Chế độ phát sóng">
+                            <!-- Continuous Wave Icon -->
+                            <button id="phet-btn-continuous" onclick="setPhetEmissionMode('continuous')" class="w-12 h-11 rounded-lg border-2 border-ocean-600 bg-white shadow-inner flex items-center justify-center transition" title="Sóng liên tục">
+                                <svg viewBox="0 0 48 32" class="w-9 h-6 stroke-ocean-700 fill-none" stroke-width="2.5">
+                                    <path d="M 2 16 Q 8 4, 14 16 T 26 16 T 38 16 T 46 16" />
+                                </svg>
+                            </button>
+                            <!-- Single Pulse Icon -->
+                            <button id="phet-btn-pulse" onclick="setPhetEmissionMode('pulse')" class="w-12 h-11 rounded-lg border border-slate-300 bg-slate-100 hover:bg-white flex items-center justify-center transition opacity-75 hover:opacity-100" title="Một xung đơn">
+                                <svg viewBox="0 0 48 32" class="w-9 h-6 stroke-slate-600 fill-none" stroke-width="2.5">
+                                    <path d="M 2 22 L 15 22 Q 24 4, 33 22 L 46 22" />
+                                </svg>
+                            </button>
+                        </div>
+                        <span id="phet-emission-label" class="text-[11px] font-bold text-slate-600 bg-white/80 px-2 py-0.5 rounded-md border border-slate-300">Liên tục</span>
+                    </div>
+
+                    <!-- Center: Faucet + Square Deep-Blue Ripple Tank + Optional Graph -->
+                    <div class="flex-1 flex flex-col items-center justify-center w-full max-w-[520px] z-10">
+                        
+                        <!-- Faucet Assembly Positioned Over Top-Left/Center of Tank -->
+                        <div class="w-full flex items-end justify-start pl-6 sm:pl-14 -mb-2 z-20 relative">
+                            <div class="relative flex items-center">
+                                <!-- Metal Pipe & Spout SVG -->
+                                <svg width="110" height="74" viewBox="0 0 110 74" class="drop-shadow-md">
+                                    <defs>
+                                        <linearGradient id="pipeGradH" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#94a3b8"/>
+                                            <stop offset="35%" stop-color="#f1f5f9"/>
+                                            <stop offset="70%" stop-color="#64748b"/>
+                                            <stop offset="100%" stop-color="#334155"/>
+                                        </linearGradient>
+                                        <linearGradient id="pipeGradV" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#64748b"/>
+                                            <stop offset="40%" stop-color="#f8fafc"/>
+                                            <stop offset="75%" stop-color="#475569"/>
+                                            <stop offset="100%" stop-color="#1e293b"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Horizontal supply pipe from left -->
+                                    <rect x="0" y="18" width="84" height="18" rx="3" fill="url(#pipeGradH)" stroke="#334155" stroke-width="1.2"/>
+                                    <!-- Elbow joint -->
+                                    <path d="M 76 18 Q 96 18, 96 38 L 96 62 L 78 62 L 78 36 L 76 36 Z" fill="url(#pipeGradV)" stroke="#334155" stroke-width="1.2"/>
+                                    <!-- Nozzle rim -->
+                                    <rect x="75" y="59" width="24" height="6" rx="2" fill="#475569" stroke="#1e293b" stroke-width="1"/>
+                                </svg>
+
+                                <!-- Interactive Green Push Button on Faucet -->
+                                <button id="phet-faucet-btn" onclick="togglePhetFaucet()" class="absolute left-[46px] top-[11px] w-8 h-8 rounded-full bg-gradient-to-b from-lime-400 via-green-500 to-emerald-700 border-2 border-emerald-900 shadow-md hover:brightness-110 active:scale-90 transition flex items-center justify-center cursor-pointer" title="Nhấn để mở/tắt vòi nhỏ giọt">
+                                    <span id="phet-btn-led" class="w-2.5 h-2.5 rounded-full bg-white/80"></span>
+                                </button>
+                            </div>
+                            <span class="ml-3 mb-3 text-xs font-semibold text-slate-600 bg-white/80 px-2.5 py-1 rounded-lg border border-slate-300 shadow-sm">
+                                <i class="fa-solid fa-arrow-left text-green-600 mr-1"></i>Bấm nút xanh để nhỏ giọt
+                            </span>
+                        </div>
+
+                        <!-- Square Ripple Tank + Scale Bar -->
+                        <div class="relative w-full flex items-start justify-center">
+                            <!-- Main Tank Canvas Wrapper -->
+                            <div id="phet-tank-wrapper" class="relative w-full max-w-[400px] aspect-square bg-[#1e3a6e] border-[3px] border-slate-700 shadow-xl overflow-hidden rounded-sm">
+                                <canvas id="phetCanvas" class="block w-full h-full"></canvas>
+                            </div>
+
+                            <!-- Scale Indicator "|---| 1 cm" on top right of tank -->
+                            <div class="hidden sm:flex flex-col items-center ml-2.5 mt-1 text-slate-800 font-bold text-xs shrink-0">
+                                <div class="flex items-center">
+                                    <div class="w-[2px] h-3 bg-slate-800"></div>
+                                    <div id="phet-scale-bar" class="w-10 h-[2px] bg-slate-800"></div>
+                                    <div class="w-[2px] h-3 bg-slate-800"></div>
+                                </div>
+                                <span class="mt-0.5">1 cm</span>
+                            </div>
+                        </div>
+
+                        <!-- Optional Cross-Section Graph (Toggled via "Đồ thị" checkbox) -->
+                        <div id="phet-graph-box" class="hidden w-full max-w-[400px] mt-3 bg-white border-2 border-slate-400 rounded-lg p-2 shadow-md">
+                            <div class="flex justify-between items-center text-[11px] font-bold text-slate-600 mb-1 px-1">
+                                <span>Đồ thị li độ mặt nước $u(x)$</span>
+                                <span class="text-ocean-600">Vị trí (cm) ➔</span>
+                            </div>
+                            <canvas id="phetGraphCanvas" class="w-full h-24 block bg-slate-50 rounded border border-slate-200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Right Controls: Toolbox (Tape Measure, Stopwatch, Wave Meter) + Frequency/Amplitude Sliders -->
+                    <div class="flex flex-col items-center lg:items-end gap-4 z-20 self-center">
+                        
+                        <!-- Toolbox Panel -->
+                        <div class="phet-panel p-2.5 rounded-xl flex items-center gap-3">
+                            <!-- Tape Measure Tool Toggle -->
+                            <button id="tool-btn-tape" onclick="togglePhetTool('tape')" class="flex flex-col items-center p-1.5 rounded-lg hover:bg-white/80 transition border border-transparent" title="Thước dây đo khoảng cách">
+                                <div class="w-9 h-9 rounded-full bg-amber-400 border-2 border-amber-700 flex items-center justify-center shadow-sm relative">
+                                    <div class="w-4 h-4 rounded-full bg-slate-700"></div>
+                                    <div class="w-3 h-1.5 bg-amber-200 border border-amber-800 absolute -right-1.5 bottom-1"></div>
+                                </div>
+                                <span class="text-[10px] font-bold text-slate-700 mt-1">Thước dây</span>
+                            </button>
+
+                            <!-- Stopwatch Tool Toggle -->
+                            <button id="tool-btn-timer" onclick="togglePhetTool('timer')" class="flex flex-col items-center p-1.5 rounded-lg hover:bg-white/80 transition border border-transparent" title="Đồng hồ bấm giờ">
+                                <div class="w-9 h-9 rounded-lg bg-sky-100 border-2 border-sky-700 flex flex-col items-center justify-center shadow-sm">
+                                    <span class="text-[9px] font-mono font-bold text-slate-900 leading-none">00:00</span>
+                                    <div class="flex gap-1 mt-1">
+                                        <span class="w-2 h-1.5 bg-emerald-500 rounded-xs"></span>
+                                        <span class="w-2 h-1.5 bg-rose-500 rounded-xs"></span>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-bold text-slate-700 mt-1">Đồng hồ</span>
+                            </button>
+
+                            <!-- Wave Probe / Oscilloscope Tool Toggle -->
+                            <button id="tool-btn-probe" onclick="togglePhetTool('probe')" class="flex flex-col items-center p-1.5 rounded-lg hover:bg-white/80 transition border border-transparent" title="Máy đo dao động mực nước">
+                                <div class="w-9 h-9 rounded-lg bg-slate-200 border-2 border-slate-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-wave-square text-ocean-700 text-sm"></i>
+                                </div>
+                                <span class="text-[10px] font-bold text-slate-700 mt-1">Đầu dò</span>
+                            </button>
+                        </div>
+
+                        <!-- Frequency & Amplitude Vertical Sliders Panel -->
+                        <div class="phet-panel p-4 rounded-xl w-52">
+                            <div class="grid grid-cols-2 gap-3 text-center">
+                                <!-- Frequency Column -->
+                                <div class="flex flex-col items-center">
+                                    <span class="text-xs font-bold text-slate-800 mb-1">Tần số</span>
+                                    <span class="text-[10px] text-slate-500 mb-1">max</span>
+                                    <div class="phet-vslider-wrap">
+                                        <input type="range" id="phet-slider-f" min="0.5" max="3.5" step="0.1" value="1.5" class="phet-vslider" aria-label="Tần số">
+                                    </div>
+                                    <span class="text-[10px] text-slate-500 mt-1">min</span>
+                                    <span id="phet-disp-f" class="mt-1 text-[11px] font-bold text-ocean-800 bg-white px-1.5 py-0.5 rounded border border-slate-300">1.5 Hz</span>
+                                </div>
+
+                                <!-- Amplitude Column -->
+                                <div class="flex flex-col items-center">
+                                    <span class="text-xs font-bold text-slate-800 mb-1">Biên độ</span>
+                                    <span class="text-[10px] text-slate-500 mb-1">max</span>
+                                    <div class="phet-vslider-wrap">
+                                        <input type="range" id="phet-slider-A" min="0" max="100" step="2" value="75" class="phet-vslider" aria-label="Biên độ">
+                                    </div>
+                                    <span class="text-[10px] text-slate-500 mt-1">0</span>
+                                    <span id="phet-disp-A" class="mt-1 text-[11px] font-bold text-ocean-800 bg-white px-1.5 py-0.5 rounded border border-slate-300">75%</span>
+                                </div>
+                            </div>
+
+                            <!-- Graph Checkbox -->
+                            <div class="mt-3 pt-2.5 border-t border-slate-300 flex items-center justify-center">
+                                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-800">
+                                    <input type="checkbox" id="phet-chk-graph" onchange="togglePhetGraph()" class="w-4 h-4 rounded text-ocean-600 focus:ring-0">
+                                    <span>Đồ thị</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================================= -->
+                    <!-- DRAGGABLE FLOATING INSTRUMENTS (TAPE, STOPWATCH, PROBE)   -->
+                    <!-- ========================================================= -->
+                    
+                    <!-- 1. Draggable Tape Measure -->
+                    <div id="phet-widget-tape" class="hidden absolute top-14 left-6 z-30 bg-amber-100/95 border-2 border-amber-600 rounded-xl p-2.5 shadow-xl cursor-move w-56">
+                        <div class="flex items-center justify-between text-xs font-bold text-amber-950 mb-1.5">
+                            <span><i class="fa-solid fa-ruler mr-1"></i>Thước đo bước sóng</span>
+                            <button onclick="togglePhetTool('tape')" class="text-amber-800 hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="range" id="phet-tape-len" min="20" max="260" value="80" class="w-full h-1.5 bg-amber-300 rounded-lg">
+                            <span id="phet-tape-val" class="text-xs font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-amber-400 shrink-0">2.0 cm</span>
+                        </div>
+                        <!-- Visual Ruler Strip -->
+                        <div id="phet-tape-strip" class="mt-2 h-4 bg-amber-400 border border-amber-800 relative overflow-hidden rounded-xs" style="width: 80px;">
+                            <div class="w-full h-full opacity-60" style="background-image: repeating-linear-gradient(90deg, #78350f 0, #78350f 1px, transparent 1px, transparent 8px);"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Draggable Stopwatch -->
+                    <div id="phet-widget-timer" class="hidden absolute top-40 left-6 z-30 bg-sky-100/95 border-2 border-sky-700 rounded-xl p-2.5 shadow-xl cursor-move w-44">
+                        <div class="flex items-center justify-between text-xs font-bold text-sky-950 mb-1">
+                            <span><i class="fa-solid fa-stopwatch mr-1"></i>Đồng hồ</span>
+                            <button onclick="togglePhetTool('timer')" class="text-sky-800 hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div id="phet-timer-display" class="bg-white border border-sky-400 rounded px-2 py-1 text-center font-mono font-bold text-base text-slate-900 mb-2">
+                            00.00 s
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button id="phet-timer-start" onclick="togglePhetStopwatch()" class="py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Bắt đầu</button>
+                            <button onclick="resetPhetStopwatch()" class="py-1 rounded bg-slate-600 hover:bg-slate-700 text-white text-xs font-bold">Đặt lại</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Draggable Wave Probe Sensor -->
+                    <div id="phet-widget-probe" class="hidden absolute bottom-16 left-6 z-30 bg-slate-800/95 border-2 border-cyan-400 rounded-xl p-2.5 shadow-xl cursor-move w-56 text-white">
+                        <div class="flex items-center justify-between text-xs font-bold text-cyan-300 mb-1">
+                            <span><i class="fa-solid fa-crosshairs mr-1"></i>Đầu dò mực nước</span>
+                            <button onclick="togglePhetTool('probe')" class="text-slate-300 hover:text-rose-400"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="text-[10px] text-slate-300 mb-1">Khoảng cách tới nguồn: <strong id="phet-probe-dist" class="text-amber-300">2.5 cm</strong></div>
+                        <input type="range" id="phet-probe-pos" min="0.5" max="8.5" step="0.1" value="2.5" class="w-full mb-1.5">
+                        <canvas id="phetProbeCanvas" class="w-full h-14 bg-slate-950 rounded border border-slate-700 block"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bottom PhET Control Bar -->
+                <div class="bg-[#dbe6f4] border-t-2 border-slate-300 px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+                    
+                    <!-- Left: View Perspective Radio Buttons -->
+                    <div class="flex items-center gap-4 text-xs sm:text-sm font-bold text-slate-800">
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="phet-view" value="top" checked onchange="setPhetView('top')" class="w-4 h-4 text-ocean-600">
+                            <span>Nhìn từ trên xuống</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="phet-view" value="side" onchange="setPhetView('side')" class="w-4 h-4 text-ocean-600">
+                            <span>Nhìn ngang</span>
+                        </label>
+                    </div>
+
+                    <!-- Center: Play/Pause, Step Frame, Speed (Normal / Slow) -->
+                    <div class="flex items-center gap-3 sm:gap-5">
+                        <div class="flex items-center gap-2">
+                            <button id="phet-btn-playpause" onclick="togglePhetPlayPause()" class="w-10 h-10 rounded-full bg-sky-500 hover:bg-sky-600 text-white shadow-md flex items-center justify-center transition" title="Tạm dừng / Tiếp tục">
+                                <i id="phet-play-icon" class="fa-solid fa-pause text-base"></i>
+                            </button>
+                            <button onclick="stepPhetFrame()" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-400 text-slate-700 shadow-sm flex items-center justify-center transition" title="Bước từng khung hình">
+                                <i class="fa-solid fa-forward-step text-xs"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs font-bold text-slate-800">
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                <input type="radio" name="phet-speed" value="1" checked onchange="setPhetSpeed(1)" class="w-3.5 h-3.5 text-ocean-600">
+                                <span>Bình thường</span>
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                <input type="radio" name="phet-speed" value="0.35" onchange="setPhetSpeed(0.35)" class="w-3.5 h-3.5 text-ocean-600">
+                                <span>Chậm</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Right: Orange Reset Button -->
+                    <div>
+                        <button onclick="resetPhetSimulation()" class="w-10 h-10 rounded-full bg-gradient-to-b from-orange-400 to-orange-600 hover:from-orange-500 hover:to-orange-700 text-white border-2 border-orange-800 shadow-md flex items-center justify-center transition active:rotate-180" title="Làm mới thí nghiệm PhET">
+                            <i class="fa-solid fa-rotate-left text-base"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- MODE 2 & 3: EXISTING SINGLE WAVE & 2-SOURCE INTERFERENCE          -->
+            <!-- ================================================================= -->
+            <div id="classic-simulation-container" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Canvas Area (8 cols) -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+                    <!-- Canvas Top Bar -->
+                    <div class="bg-slate-900 text-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
+                        <div class="flex items-center gap-2 text-sm font-medium">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" id="status-dot"></span>
+                            <span id="sim-title">Mặt cắt ngang sóng nước lan truyền từ trái sang phải</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <label id="toggle-orbit-wrapper" class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-slate-800 px-2.5 py-1 rounded-lg hover:bg-slate-700 transition">
+                                <input type="checkbox" id="chk-show-orbits" checked class="rounded text-ocean-500 focus:ring-0">
+                                <span>Quỹ đạo phần tử nước</span>
+                            </label>
+                            <label id="toggle-wavelength-wrapper" class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-slate-800 px-2.5 py-1 rounded-lg hover:bg-slate-700 transition">
+                                <input type="checkbox" id="chk-show-lambda" checked class="rounded text-ocean-500 focus:ring-0">
+                                <span>Thước đo $\lambda$</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Canvas Container -->
+                    <div id="canvas-wrapper" class="relative w-full h-[320px] sm:h-[380px] bg-slate-950 select-none">
+                        <canvas id="waveCanvas" class="block w-full h-full"></canvas>
+                        
+                        <!-- Overlay Legend for Interference Mode -->
+                        <div id="interference-legend" class="hidden absolute bottom-3 left-3 bg-slate-900/85 backdrop-blur-md text-white text-xs p-3 rounded-xl border border-slate-700 space-y-1.5">
+                            <div class="font-semibold text-cyan-300 mb-1">Góc nhìn từ trên xuống (Bể gợn sóng):</div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-cyan-300 inline-block"></span>
+                                <span>Vùng sáng: Đỉnh sóng (Cực đại giao thoa)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-slate-900 border border-slate-600 inline-block"></span>
+                                <span>Vùng tối: Hõm sóng</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-ocean-600 inline-block"></span>
+                                <span>Đường mờ ổn định: Vân cực tiểu (Đứng yên)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Calculated Quantities Bar -->
+                    <div class="bg-ocean-50/90 border-t border-ocean-100 p-4 grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-white p-2.5 rounded-xl border border-ocean-100 shadow-sm">
+                            <div class="text-xs text-slate-500 font-medium">Chu kì sóng ($T = 1/f$)</div>
+                            <div class="text-lg sm:text-xl font-bold text-ocean-700 mt-0.5"><span id="val-T">0.50</span> <span class="text-xs font-normal text-slate-500">s</span></div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-ocean-100 shadow-sm">
+                            <div class="text-xs text-slate-500 font-medium">Tốc độ truyền ($v = \lambda f$)</div>
+                            <div class="text-lg sm:text-xl font-bold text-tealwave-600 mt-0.5"><span id="val-v">24.0</span> <span class="text-xs font-normal text-slate-500">cm/s</span></div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-ocean-100 shadow-sm">
+                            <div class="text-xs text-slate-500 font-medium">Tần số góc ($\omega = 2\pi f$)</div>
+                            <div class="text-lg sm:text-xl font-bold text-indigo-600 mt-0.5"><span id="val-omega">12.57</span> <span class="text-xs font-normal text-slate-500">rad/s</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls Panel (4 cols) -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-ocean-600"></i> Bảng Điều Khiển
+                            </h3>
+                            <button onclick="resetSimulation()" class="text-xs font-semibold text-ocean-600 hover:text-ocean-800 bg-ocean-50 hover:bg-ocean-100 px-2.5 py-1.5 rounded-lg transition">
+                                <i class="fa-solid fa-rotate-left mr-1"></i>Mặc định
+                            </button>
+                        </div>
+
+                        <!-- Amplitude Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="slider-A" class="text-sm font-semibold text-slate-700">Biên độ sóng ($A$)</label>
+                                <span class="px-2.5 py-0.5 rounded-md bg-ocean-100 text-ocean-800 font-bold text-sm"><span id="disp-A">3.0</span> cm</span>
+                            </div>
+                            <input type="range" id="slider-A" min="0.5" max="6.0" step="0.1" value="3.0" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>0.5 cm</span>
+                                <span>Độ cao ngọn sóng</span>
+                                <span>6.0 cm</span>
+                            </div>
+                        </div>
+
+                        <!-- Frequency Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="slider-f" class="text-sm font-semibold text-slate-700">Tần số dao động ($f$)</label>
+                                <span class="px-2.5 py-0.5 rounded-md bg-ocean-100 text-ocean-800 font-bold text-sm"><span id="disp-f">2.0</span> Hz</span>
+                            </div>
+                            <input type="range" id="slider-f" min="0.5" max="5.0" step="0.1" value="2.0" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>0.5 Hz</span>
+                                <span>Số dao động/giây</span>
+                                <span>5.0 Hz</span>
+                            </div>
+                        </div>
+
+                        <!-- Wavelength Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="slider-lambda" class="text-sm font-semibold text-slate-700">Bước sóng ($\lambda$)</label>
+                                <span class="px-2.5 py-0.5 rounded-md bg-ocean-100 text-ocean-800 font-bold text-sm"><span id="disp-lambda">12.0</span> cm</span>
+                            </div>
+                            <input type="range" id="slider-lambda" min="6.0" max="24.0" step="0.5" value="12.0" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>6.0 cm</span>
+                                <span>Khoảng cách 2 đỉnh liên tiếp</span>
+                                <span>24.0 cm</span>
+                            </div>
+                        </div>
+
+                        <!-- Source Distance Slider (Only visible in Interference Mode) -->
+                        <div id="source-dist-control" class="hidden pt-2 border-t border-slate-100">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="slider-d" class="text-sm font-semibold text-slate-700">Khoảng cách 2 nguồn ($S_1S_2$)</label>
+                                <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 font-bold text-sm"><span id="disp-d">36.0</span> cm</span>
+                            </div>
+                            <input type="range" id="slider-d" min="15.0" max="60.0" step="1.0" value="36.0" class="w-full">
+                            <div class="text-[11px] text-slate-500 mt-1">
+                                Số cực đại giao thoa quan sát được: <strong id="maxima-count" class="text-teal-700">5</strong> đường
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Play / Pause Button -->
+                    <div class="pt-2">
+                        <button id="btn-play-pause" onclick="togglePlayPause()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-ocean-600 to-tealwave-600 hover:from-ocean-700 hover:to-tealwave-700 text-white font-bold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                            <i id="play-pause-icon" class="fa-solid fa-pause"></i>
+                            <span id="play-pause-text">Tạm dừng mô phỏng</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PHẦN 2: BẢNG MÔ TẢ CÁC THAM SỐ & BIẾN SỐ VẬT LÍ                       -->
+        <!-- ===================================================================== -->
+        <section id="tham-so" class="scroll-mt-20">
+            <div class="mb-6">
+                <div class="flex items-center gap-2 text-ocean-600 font-bold text-sm uppercase tracking-wider mb-1">
+                    <span class="w-6 h-6 rounded-full bg-ocean-100 flex items-center justify-center text-ocean-700">2</span>
+                    Hệ thống đại lượng
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Phân Loại Tham Số & Biến Số Vật Lí</h2>
+                <p class="text-slate-600 mt-1">Phân biệt rõ các đại lượng đặc trưng không đổi của một quá trình truyền sóng ổn định (Tham số) và các đại lượng thay đổi theo không gian, thời gian (Biến số).</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Bảng 2.1: Tham số đặc trưng -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-ocean-800 to-ocean-700 px-6 py-4 text-white flex items-center justify-between">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-cyan-300"></i>
+                            A. Các Tham Số Đặc Trưng Của Sóng & Môi Trường
+                        </h3>
+                        <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-medium">Đặc trưng cho nguồn & môi trường</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-ocean-50 text-ocean-900 border-b border-ocean-200 text-sm">
+                                    <th class="py-3.5 px-4 font-bold w-1/5">Tên đại lượng</th>
+                                    <th class="py-3.5 px-4 font-bold text-center w-20">Ký hiệu</th>
+                                    <th class="py-3.5 px-4 font-bold text-center w-28">Đơn vị (SI)</th>
+                                    <th class="py-3.5 px-4 font-bold w-1/4">Công thức liên hệ</th>
+                                    <th class="py-3.5 px-4 font-bold">Ý nghĩa vật lí</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm">
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Biên độ sóng</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-ocean-700">$A$</td>
+                                    <td class="py-3.5 px-4 text-center">mét ($\text{m}$)</td>
+                                    <td class="py-3.5 px-4">$A = u_{\max}$</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Độ lệch cực đại của phần tử mặt nước khỏi vị trí cân bằng; quyết định năng lượng sóng ($W \propto A^2$).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Chu kì sóng</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-ocean-700">$T$</td>
+                                    <td class="py-3.5 px-4 text-center">giây ($\text{s}$)</td>
+                                    <td class="py-3.5 px-4">$T = \dfrac{1}{f} = \dfrac{2\pi}{\omega} = \dfrac{\lambda}{v}$</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Khoảng thời gian để một phần tử nước thực hiện trọn vẹn 1 dao động toàn phần (hoặc thời gian sóng truyền đi được $1\lambda$).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Tần số sóng</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-ocean-700">$f$</td>
+                                    <td class="py-3.5 px-4 text-center">Hertz ($\text{Hz}$)</td>
+                                    <td class="py-3.5 px-4">$f = \dfrac{1}{T} = \dfrac{\omega}{2\pi} = \dfrac{v}{\lambda}$</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Số dao động phần tử nước thực hiện được trong $1\text{ s}$. Chỉ phụ thuộc vào nguồn sóng, <strong>không đổi</strong> khi truyền qua các môi trường.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Tần số góc</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-ocean-700">$\omega$</td>
+                                    <td class="py-3.5 px-4 text-center">$\text{rad/s}$</td>
+                                    <td class="py-3.5 px-4">$\omega = 2\pi f = \dfrac{2\pi}{T}$</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Tốc độ biến thiên pha dao động của phần tử môi trường tại một điểm theo thời gian.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Tốc độ truyền sóng</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-ocean-700">$v$</td>
+                                    <td class="py-3.5 px-4 text-center">$\text{m/s}$</td>
+                                    <td class="py-3.5 px-4">$v = \dfrac{\lambda}{T} = \lambda f = \dfrac{\Delta x}{\Delta t}$</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Tốc độ lan truyền pha dao động (năng lượng sóng) trên mặt nước. Chỉ phụ thuộc vào bản chất môi trường (độ sâu, sức căng mặt ngoài...).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Bước sóng</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-ocean-700">$\lambda$</td>
+                                    <td class="py-3.5 px-4 text-center">mét ($\text{m}$)</td>
+                                    <td class="py-3.5 px-4">$\lambda = vT = \dfrac{v}{f}$</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Quãng đường sóng truyền đi trong 1 chu kì, hoặc khoảng cách ngắn nhất giữa hai điểm trên cùng phương truyền dao động <strong>cùng pha</strong>.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bảng 2.2: Biến số trạng thái -->
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-tealwave-700 to-tealwave-600 px-6 py-4 text-white flex items-center justify-between">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-arrows-left-right-to-line text-teal-200"></i>
+                            B. Các Biến Số Trạng Thái (Không Gian & Thời Gian)
+                        </h3>
+                        <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full font-medium">Biến thiên liên tục</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-teal-50 text-teal-950 border-b border-teal-200 text-sm">
+                                    <th class="py-3.5 px-4 font-bold w-1/5">Tên biến số</th>
+                                    <th class="py-3.5 px-4 font-bold text-center w-20">Ký hiệu</th>
+                                    <th class="py-3.5 px-4 font-bold text-center w-28">Đơn vị (SI)</th>
+                                    <th class="py-3.5 px-4 font-bold w-1/4">Biểu thức / Liên hệ</th>
+                                    <th class="py-3.5 px-4 font-bold">Ý nghĩa vật lí</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm">
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Tọa độ không gian</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-tealwave-700">$x$ (hoặc $d$)</td>
+                                    <td class="py-3.5 px-4 text-center">mét ($\text{m}$)</td>
+                                    <td class="py-3.5 px-4">$x \ge 0$ (tính từ nguồn $O$)</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Khoảng cách từ nguồn sóng $O$ đến điểm khảo sát $M$ trên mặt nước dọc theo phương truyền sóng.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Thời gian truyền</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-tealwave-700">$t$</td>
+                                    <td class="py-3.5 px-4 text-center">giây ($\text{s}$)</td>
+                                    <td class="py-3.5 px-4">$t \ge \dfrac{x}{v}$ (sóng tới $M$)</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Thời điểm khảo sát trạng thái dao động của các phần tử mặt nước kể từ mốc thời gian $t = 0$.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Li độ sóng</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-tealwave-700">$u$</td>
+                                    <td class="py-3.5 px-4 text-center">mét ($\text{m}$)</td>
+                                    <td class="py-3.5 px-4">$u(x,t) = A\cos\left(\omega t - \dfrac{2\pi x}{\lambda} + \varphi_0\right)$</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Độ dịch chuyển tức thời của phần tử nước tại tọa độ $x$ ở thời điểm $t$ so với mặt nước phẳng lặng (VTCB).</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="py-3.5 px-4 font-semibold text-slate-800">Độ lệch pha</td>
+                                    <td class="py-3.5 px-4 text-center font-bold text-tealwave-700">$\Delta\varphi$</td>
+                                    <td class="py-3.5 px-4 text-center">radian ($\text{rad}$)</td>
+                                    <td class="py-3.5 px-4">$\Delta\varphi = \dfrac{2\pi \Delta d}{\lambda} = \omega \Delta t$</td>
+                                    <td class="py-3.5 px-4 text-slate-600">Độ chênh lệch trạng thái dao động giữa hai điểm cách nhau $\Delta d$ trên cùng phương truyền hoặc tại hai thời điểm cách nhau $\Delta t$.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PHẦN 3: TÓM TẮT LÝ THUYẾT TRỌNG TÂM (VẬT LÍ 11)                       -->
+        <!-- ===================================================================== -->
+        <section id="ly-thuyet" class="scroll-mt-20">
+            <div class="mb-6">
+                <div class="flex items-center gap-2 text-ocean-600 font-bold text-sm uppercase tracking-wider mb-1">
+                    <span class="w-6 h-6 rounded-full bg-ocean-100 flex items-center justify-center text-ocean-700">3</span>
+                    Kiến thức cốt lõi
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Tóm Tắt Lý Thuyết Sóng Mặt Nước (Vật Lí 11)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Bản chất sóng mặt nước -->
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:border-ocean-300 transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-100 text-ocean-700 flex items-center justify-center font-bold text-lg">
+                            <i class="fa-solid fa-atom"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">1. Bản chất của sóng mặt nước</h3>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-ocean-600 mt-1"></i>
+                            <span><strong>Khái niệm:</strong> Sóng cơ học lan truyền trên mặt nước là sự lan truyền dao động của các phần tử nước quanh vị trí cân bằng (VTCB). Các phần tử nước <em>không bị cuốn trôi</em> theo sóng mà chỉ dao động tại chỗ.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-ocean-600 mt-1"></i>
+                            <span><strong>Bản chất vật lí:</strong> Thực chất sóng mặt nước là sự <strong>kết hợp của cả sóng ngang và sóng dọc</strong> (các phần tử nước chuyển động theo các quỹ đạo tròn hoặc elip nhỏ).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-ocean-600 mt-1"></i>
+                            <span><strong>Mô hình gần đúng trong Vật lí 11:</strong> Khi biên độ sóng nhỏ, ta coi sóng trên mặt nước gần đúng là <strong>sóng ngang</strong> (các phần tử nước dao động theo phương thẳng đứng, vuông góc với mặt nước nằm ngang).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Phương trình sóng -->
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:border-ocean-300 transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg">
+                            <i class="fa-solid fa-square-root-variable"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">2. Phương trình sóng cơ học</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <p>Nếu phương trình dao động tại nguồn $O$ là:</p>
+                        <div class="bg-ocean-50 border border-ocean-200 rounded-xl p-3 text-center font-semibold text-ocean-950">
+                            $$u_O(t) = A \cos(\omega t + \varphi_0)$$
+                        </div>
+                        <p>Thì phương trình sóng tại điểm $M$ trên phương truyền cách nguồn $O$ một khoảng $x$ (sóng truyền theo chiều dương trục $Ox$) là:</p>
+                        <div class="bg-teal-50 border border-teal-200 rounded-xl p-3 text-center font-semibold text-teal-950">
+                            $$u_M(x, t) = A \cos\left(\omega t - \frac{2\pi x}{\lambda} + \varphi_0\right) = A \cos\left[2\pi\left(\frac{t}{T} - \frac{x}{\lambda}\right) + \varphi_0\right]$$
+                        </div>
+                        <p class="text-xs text-slate-500 italic">* Lưu ý: Phần tử tại $M$ dao động trễ pha hơn nguồn $O$ một góc $\Delta\varphi = \dfrac{2\pi x}{\lambda}$.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Tính tuần hoàn -->
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:border-ocean-300 transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg">
+                            <i class="fa-solid fa-repeat"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">3. Tính tuần hoàn kép của sóng</h3>
+                    </div>
+                    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="font-bold text-indigo-800 mb-1"><i class="fa-regular fa-clock mr-1.5"></i>Tuần hoàn theo thời gian (chu kì $T$):</div>
+                            <p>Tại một vị trí $x$ xác định trên mặt nước, sau mỗi khoảng thời gian $T$, trạng thái dao động (li độ và vận tốc) của phần tử nước lại lặp lại như cũ: $u(x, t + kT) = u(x, t)$.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="font-bold text-ocean-800 mb-1"><i class="fa-solid fa-ruler-horizontal mr-1.5"></i>Tuần hoàn theo không gian (bước sóng $\lambda$):</div>
+                            <p>Tại một thời điểm $t$ xác định (như một bức ảnh chụp mặt cắt sóng), hình dạng sóng lặp lại tuần hoàn trong không gian sau mỗi khoảng cách $\lambda$: $u(x + k\lambda, t) = u(x, t)$.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Giao thoa sóng mặt nước -->
+                <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:border-ocean-300 transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold text-lg">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900">4. Giao thoa sóng mặt nước (2 nguồn cùng pha)</h3>
+                    </div>
+                    <div class="space-y-2.5 text-sm text-slate-700">
+                        <p>Xét hai nguồn kết hợp $S_1, S_2$ dao động cùng phương, cùng tần số, <strong>cùng pha</strong> và biên độ $A$. Điểm $M$ cách $S_1, S_2$ các khoảng $d_1, d_2$:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+                                <div class="font-bold text-emerald-800 text-xs uppercase mb-1">Cực đại giao thoa ($A_{\max} = 2A$)</div>
+                                <div class="text-center font-semibold text-emerald-950 my-1">$$d_2 - d_1 = k\lambda$$</div>
+                                <div class="text-xs text-emerald-700 text-center">($k = 0, \pm 1, \pm 2, \dots$)</div>
+                            </div>
+                            <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
+                                <div class="font-bold text-rose-800 text-xs uppercase mb-1">Cực tiểu giao thoa ($A_{\min} = 0$)</div>
+                                <div class="text-center font-semibold text-rose-950 my-1">$$d_2 - d_1 = \left(k + \frac{1}{2}\right)\lambda$$</div>
+                                <div class="text-xs text-rose-700 text-center">($k = 0, \pm 1, \pm 2, \dots$)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Các hiện tượng đặc trưng khác (Full width) -->
+            <div class="mt-6 bg-gradient-to-r from-ocean-900 to-slate-900 text-white rounded-2xl p-6 shadow-md">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2 text-cyan-300">
+                    <i class="fa-solid fa-compass-drafting"></i> 5. Các hiện tượng truyền sóng đặc trưng trên mặt nước
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/15">
+                        <div class="font-bold text-cyan-200 mb-1.5 text-base"><i class="fa-solid fa-reply mr-1.5"></i>Phản xạ sóng</div>
+                        <p class="text-slate-200 leading-relaxed">Khi sóng mặt nước gặp vật cản (bờ hồ, thành bể), sóng bị dội ngược trở lại môi trường cũ. Sóng phản xạ có <strong>cùng tần số, cùng bước sóng và cùng tốc độ</strong> với sóng tới.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/15">
+                        <div class="font-bold text-teal-200 mb-1.5 text-base"><i class="fa-solid fa-arrow-trend-down mr-1.5"></i>Khúc xạ sóng</div>
+                        <p class="text-slate-200 leading-relaxed">Khi sóng nước truyền xiên góc từ vùng nước sâu sang vùng nước nông (hoặc ngược lại), tốc độ truyền sóng thay đổi ($v$ giảm ở vùng nông) làm phương truyền sóng bị bẻ gãy (đổi hướng), nhưng <strong>tần số $f$ không đổi</strong>.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/15">
+                        <div class="font-bold text-sky-200 mb-1.5 text-base"><i class="fa-solid fa-expand mr-1.5"></i>Nhiễu xạ sóng</div>
+                        <p class="text-slate-200 leading-relaxed">Hiện tượng sóng mặt nước bị lệch khỏi phương truyền thẳng và lan rộng ra phía sau khi gặp vật cản nhỏ hoặc đi qua một khe hẹp có kích thước cỡ bước sóng $\lambda$.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PHẦN 4: HỆ THỐNG CÂU HỎI CỦNG CỐ (ẨN/HIỆN ĐÁP ÁN)                     -->
+        <!-- ===================================================================== -->
+        <section id="bai-tap" class="scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-ocean-600 font-bold text-sm uppercase tracking-wider mb-1">
+                        <span class="w-6 h-6 rounded-full bg-ocean-100 flex items-center justify-center text-ocean-700">4</span>
+                        Luyện tập & Tự kiểm tra
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Hệ Thống Câu Hỏi Củng Cố</h2>
+                    <p class="text-slate-600 mt-1 text-sm">Gồm 6 câu trắc nghiệm tương tác và 3 bài tập tự luận vận dụng bám sát chương trình Vật lí 11.</p>
+                </div>
+
+                <!-- Master Toggle All Answers Button -->
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-toggle-all" onclick="toggleAllAnswers()" class="px-4 py-2.5 rounded-xl bg-ocean-700 hover:bg-ocean-800 text-white font-semibold text-sm shadow transition flex items-center gap-2">
+                        <i id="icon-toggle-all" class="fa-solid fa-eye"></i>
+                        <span id="text-toggle-all">Hiện tất cả đáp án</span>
+                    </button>
+                    <button onclick="resetQuiz()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-right"></i> Làm lại
+                    </button>
+                </div>
+            </div>
+
+            <!-- Score Banner for MCQ -->
+            <div id="quiz-score-bar" class="mb-6 bg-white border border-ocean-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-ocean-100 text-ocean-700 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-slate-800">Tiến độ Trắc nghiệm</div>
+                        <div class="text-xs text-slate-500">Click chọn phương án A, B, C, D để kiểm tra kết quả ngay lập tức</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-sm font-semibold text-slate-600">Đã làm: <span id="mcq-answered" class="text-ocean-700 font-bold">0</span>/6</div>
+                    <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-sm">
+                        Điểm đúng: <span id="mcq-score">0</span>/6
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 4A: Trắc nghiệm -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold text-ocean-900 mb-4 flex items-center gap-2 border-b border-slate-200 pb-2">
+                    <span class="bg-ocean-600 text-white text-xs px-2.5 py-1 rounded-md uppercase">Phần A</span>
+                    Câu Hỏi Trắc Nghiệm Khách Quan (6 câu)
+                </h3>
+                <div id="mcq-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- MCQ items will be rendered dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Part 4B: Tự luận / Bài tập tính toán -->
+            <div>
+                <h3 class="text-lg font-bold text-tealwave-700 mb-4 flex items-center gap-2 border-b border-slate-200 pb-2">
+                    <span class="bg-tealwave-600 text-white text-xs px-2.5 py-1 rounded-md uppercase">Phần B</span>
+                    Câu Hỏi Tự Luận & Bài Tập Vận Dụng (3 câu)
+                </h3>
+                <div id="essay-container" class="space-y-5">
+                    <!-- Essay items will be rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2 text-slate-200 font-semibold">
+                <i class="fa-solid fa-water text-ocean-400"></i>
+                <span>Tài liệu Học tập Tương tác • Vật Lí 11 (Sóng Mặt Nước)</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Thiết kế hỗ trợ trực quan hóa công thức vật lí & luyện tập chuẩn chương trình GDPT 2018.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: SIMULATION ENGINE & INTERACTIVE QUIZ LOGIC                -->
+    <!-- ===================================================================== -->
+    <script>
+        // ==========================================
+        // 1. MOBILE MENU TOGGLE
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==========================================
+        // 2. HTML5 CANVAS WAVE SIMULATION
+        // ==========================================
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasWrapper = document.getElementById('canvas-wrapper');
+
+        // Simulation State
+        let simState = {
+            mode: 'phet',   // 'phet', 'single', or 'interference'
+            isPlaying: true,
+            A: 3.0,         // cm (0.5 - 6.0)
+            f: 2.0,         // Hz (0.5 - 5.0)
+            lambda: 12.0,   // cm (6.0 - 24.0)
+            d: 36.0,        // cm (source separation in interference mode)
+            time: 0,        // seconds
+            lastTimestamp: 0
+        };
+
+        // PhET Faucet Ripple Tank State
+        let phetState = {
+            isRunning: true,
+            speedScale: 1.0,
+            view: 'top',             // 'top' or 'side'
+            emissionMode: 'continuous', // 'continuous' or 'pulse'
+            faucetOpen: true,
+            freq: 1.5,               // Hz
+            amp: 75,                 // % (0..100)
+            showGraph: false,
+            time: 0,
+            dropTimer: 0,
+            drops: [],               // Falling water droplets from spout to water surface
+            wavePulses: [],          // Circular wave packets emitted when droplets hit surface
+            stopwatchRunning: false,
+            stopwatchTime: 0,
+            probeHistory: new Array(90).fill(0)
+        };
+
+        // Switch Mode ('phet', 'single', vs 'interference')
+        function setSimulationMode(mode) {
+            simState.mode = mode;
+            const btnPhet = document.getElementById('btn-mode-phet');
+            const btnSingle = document.getElementById('btn-mode-single');
+            const btnInterf = document.getElementById('btn-mode-interference');
+
+            const phetContainer = document.getElementById('phet-simulation-container');
+            const classicContainer = document.getElementById('classic-simulation-container');
+
+            const simTitle = document.getElementById('sim-title');
+            const orbitWrapper = document.getElementById('toggle-orbit-wrapper');
+            const lambdaWrapper = document.getElementById('toggle-wavelength-wrapper');
+            const sourceDistControl = document.getElementById('source-dist-control');
+            const legend = document.getElementById('interference-legend');
+
+            const activeClass = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-ocean-600 text-white shadow flex items-center gap-1.5";
+            const inactiveClass = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-ocean-800 hover:bg-ocean-200/70 flex items-center gap-1.5";
+
+            btnPhet.className = (mode === 'phet') ? activeClass : inactiveClass;
+            btnSingle.className = (mode === 'single') ? activeClass : inactiveClass;
+            btnInterf.className = (mode === 'interference') ? activeClass : inactiveClass;
+
+            if (mode === 'phet') {
+                phetContainer.classList.remove('hidden');
+                classicContainer.classList.add('hidden');
+                resizePhetCanvases();
+            } else {
+                phetContainer.classList.add('hidden');
+                classicContainer.classList.remove('hidden');
+                resizeCanvas();
+
+                if (mode === 'single') {
+                    simTitle.textContent = "Mặt cắt ngang sóng nước lan truyền từ trái sang phải";
+                    orbitWrapper.classList.remove('hidden');
+                    lambdaWrapper.classList.remove('hidden');
+                    sourceDistControl.classList.add('hidden');
+                    legend.classList.add('hidden');
+                } else {
+                    simTitle.textContent = "Giao thoa sóng mặt nước từ 2 nguồn kết hợp cùng pha S₁, S₂";
+                    orbitWrapper.classList.add('hidden');
+                    lambdaWrapper.classList.add('hidden');
+                    sourceDistControl.classList.remove('hidden');
+                    legend.classList.remove('hidden');
+                }
+            }
+        }
+
+        // ==========================================
+        // 2A. CLASSIC WAVE & INTERFERENCE ENGINE
+        // ==========================================
+        function resizeCanvas() {
+            if (!canvasWrapper) return;
+            const rect = canvasWrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            if (rect.width > 0 && rect.height > 0) {
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function updatePhysicsReadouts() {
+            const T = 1 / simState.f;
+            const v = simState.lambda * simState.f;
+            const omega = 2 * Math.PI * simState.f;
+
+            document.getElementById('val-T').textContent = T.toFixed(2);
+            document.getElementById('val-v').textContent = v.toFixed(1);
+            document.getElementById('val-omega').textContent = omega.toFixed(2);
+
+            const kMax = Math.floor((simState.d - 0.001) / simState.lambda);
+            const numMaxima = 2 * kMax + 1;
+            const maximaEl = document.getElementById('maxima-count');
+            if (maximaEl) maximaEl.textContent = numMaxima;
+        }
+
+        // Classic Sliders Listeners
+        document.getElementById('slider-A').addEventListener('input', (e) => {
+            simState.A = parseFloat(e.target.value);
+            document.getElementById('disp-A').textContent = simState.A.toFixed(1);
+            updatePhysicsReadouts();
+        });
+        document.getElementById('slider-f').addEventListener('input', (e) => {
+            simState.f = parseFloat(e.target.value);
+            document.getElementById('disp-f').textContent = simState.f.toFixed(1);
+            updatePhysicsReadouts();
+        });
+        document.getElementById('slider-lambda').addEventListener('input', (e) => {
+            simState.lambda = parseFloat(e.target.value);
+            document.getElementById('disp-lambda').textContent = simState.lambda.toFixed(1);
+            updatePhysicsReadouts();
+        });
+        document.getElementById('slider-d').addEventListener('input', (e) => {
+            simState.d = parseFloat(e.target.value);
+            document.getElementById('disp-d').textContent = simState.d.toFixed(1);
+            updatePhysicsReadouts();
+        });
+
+        function togglePlayPause() {
+            simState.isPlaying = !simState.isPlaying;
+            const icon = document.getElementById('play-pause-icon');
+            const text = document.getElementById('play-pause-text');
+            const dot = document.getElementById('status-dot');
+
+            if (simState.isPlaying) {
+                icon.className = "fa-solid fa-pause";
+                text.textContent = "Tạm dừng mô phỏng";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+            } else {
+                icon.className = "fa-solid fa-play";
+                text.textContent = "Tiếp tục mô phỏng";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+            }
+        }
+
+        function resetSimulation() {
+            simState.isPlaying = true;
+            simState.A = 3.0;
+            simState.f = 2.0;
+            simState.lambda = 12.0;
+            simState.d = 36.0;
+            simState.time = 0;
+
+            document.getElementById('slider-A').value = 3.0;
+            document.getElementById('slider-f').value = 2.0;
+            document.getElementById('slider-lambda').value = 12.0;
+            document.getElementById('slider-d').value = 36.0;
+
+            document.getElementById('disp-A').textContent = "3.0";
+            document.getElementById('disp-f').textContent = "2.0";
+            document.getElementById('disp-lambda').textContent = "12.0";
+            document.getElementById('disp-d').textContent = "36.0";
+
+            document.getElementById('play-pause-icon').className = "fa-solid fa-pause";
+            document.getElementById('play-pause-text').textContent = "Tạm dừng mô phỏng";
+            document.getElementById('status-dot').className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+
+            updatePhysicsReadouts();
+        }
+
+        // Draw Single Transverse Wave + Circular Water Particle Orbits
+        function drawSingleWave(w, h) {
+            if (w <= 0 || h <= 0) return;
+
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+            bgGrad.addColorStop(0, '#0f172a');
+            bgGrad.addColorStop(1, '#082f49');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            const midY = h * 0.48;
+            const pxPerCm = Math.max(12, w / 48);
+            const ampPx = simState.A * (pxPerCm * 0.85);
+            const lambdaPx = simState.lambda * pxPerCm;
+            const omega = 2 * Math.PI * simState.f;
+            const k = (2 * Math.PI) / lambdaPx;
+
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx < w; gx += pxPerCm * 2) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 0);
+                ctx.lineTo(gx, h);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.setLineDash([6, 6]);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(0, midY);
+            ctx.lineTo(w, midY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 11px Inter, sans-serif';
+            ctx.fillText('Vị trí cân bằng (VTCB)', 12, midY - 8);
+
+            const waterGrad = ctx.createLinearGradient(0, midY - ampPx, 0, h);
+            waterGrad.addColorStop(0, 'rgba(14, 165, 233, 0.55)');
+            waterGrad.addColorStop(0.5, 'rgba(3, 105, 161, 0.65)');
+            waterGrad.addColorStop(1, 'rgba(8, 47, 73, 0.92)');
+
+            ctx.fillStyle = waterGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, h);
+            for (let x = 0; x <= w; x += 3) {
+                const y = midY - ampPx * Math.cos(omega * simState.time - k * x);
+                ctx.lineTo(x, y);
+            }
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 3) {
+                const y = midY - ampPx * Math.cos(omega * simState.time - k * x);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            const srcX = 24;
+            const srcY = midY - ampPx * Math.cos(omega * simState.time - k * srcX);
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.arc(srcX, srcY, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fde68a';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.fillText('Nguồn O', srcX - 18, srcY - 12);
+
+            if (document.getElementById('chk-show-orbits').checked) {
+                const spacing = Math.max(48, lambdaPx / 3);
+                for (let x0 = 70; x0 < w - 30; x0 += spacing) {
+                    const phase = omega * simState.time - k * x0;
+                    const px = x0 + (ampPx * 0.45) * Math.sin(phase);
+                    const py = midY - ampPx * Math.cos(phase);
+
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.ellipse(x0, midY, ampPx * 0.45, ampPx, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+                    ctx.beginPath();
+                    ctx.arc(x0, midY, 2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#34d399';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+
+            if (document.getElementById('chk-show-lambda').checked) {
+                const rawCrest = (omega * simState.time) / k;
+                let xCrest1 = ((rawCrest % lambdaPx) + lambdaPx) % lambdaPx;
+                if (xCrest1 < 40) xCrest1 += lambdaPx;
+                const xCrest2 = xCrest1 + lambdaPx;
+
+                if (xCrest2 < w - 15) {
+                    const rulerY = midY - ampPx - 24;
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 1.8;
+
+                    ctx.setLineDash([3, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(xCrest1, midY - ampPx);
+                    ctx.lineTo(xCrest1, rulerY);
+                    ctx.moveTo(xCrest2, midY - ampPx);
+                    ctx.lineTo(xCrest2, rulerY);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.beginPath();
+                    ctx.moveTo(xCrest1, rulerY);
+                    ctx.lineTo(xCrest2, rulerY);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath();
+                    ctx.moveTo(xCrest1, rulerY);
+                    ctx.lineTo(xCrest1 + 6, rulerY - 4);
+                    ctx.lineTo(xCrest1 + 6, rulerY + 4);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.moveTo(xCrest2, rulerY);
+                    ctx.lineTo(xCrest2 - 6, rulerY - 4);
+                    ctx.lineTo(xCrest2 - 6, rulerY + 4);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    const labelText = `λ = ${simState.lambda.toFixed(1)} cm`;
+                    ctx.font = 'bold 12px Inter, sans-serif';
+                    const textW = ctx.measureText(labelText).width;
+                    const midRulerX = (xCrest1 + xCrest2) / 2;
+
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                    ctx.fillRect(midRulerX - textW / 2 - 6, rulerY - 18, textW + 12, 16);
+                    ctx.fillStyle = '#fde047';
+                    ctx.fillText(labelText, midRulerX - textW / 2, rulerY - 6);
+                }
+            }
+        }
+
+        // Draw 2-Source Interference Pattern (Top-Down Ripple Tank)
+        function drawInterference(w, h) {
+            if (w <= 0 || h <= 0) return;
+
+            const scale = 3;
+            const bw = Math.ceil(w / scale);
+            const bh = Math.ceil(h / scale);
+            const imgData = ctx.createImageData(bw, bh);
+            const data = imgData.data;
+
+            const pxPerCm = Math.min(w, h) / 48;
+            const dPx = simState.d * pxPerCm;
+            const lambdaPx = simState.lambda * pxPerCm;
+            const k = (2 * Math.PI) / lambdaPx;
+            const omega = 2 * Math.PI * simState.f;
+            const ampNorm = simState.A / 6.0;
+
+            const cx = w / 2;
+            const cy = h * 0.72;
+            const s1x = cx - dPx / 2;
+            const s2x = cx + dPx / 2;
+            const sy = cy;
+
+            for (let y = 0; y < bh; y++) {
+                const wy = y * scale;
+                const dy = wy - sy;
+                const dy2 = dy * dy;
+                for (let x = 0; x < bw; x++) {
+                    const wx = x * scale;
+                    const dx1 = wx - s1x;
+                    const dx2 = wx - s2x;
+
+                    const r1 = Math.sqrt(dx1 * dx1 + dy2);
+                    const r2 = Math.sqrt(dx2 * dx2 + dy2);
+
+                    const att1 = 1 / Math.sqrt(1 + r1 / 90);
+                    const att2 = 1 / Math.sqrt(1 + r2 / 90);
+
+                    const u1 = att1 * Math.cos(omega * simState.time - k * r1);
+                    const u2 = att2 * Math.cos(omega * simState.time - k * r2);
+                    const uSum = ((u1 + u2) * 0.5) * (0.45 + 0.55 * ampNorm);
+
+                    const idx = (y * bw + x) * 4;
+                    if (uSum >= 0) {
+                        data[idx]     = Math.min(255, 14 + uSum * 90);
+                        data[idx + 1] = Math.min(255, 42 + uSum * 195);
+                        data[idx + 2] = Math.min(255, 85 + uSum * 170);
+                    } else {
+                        const neg = Math.min(1, -uSum);
+                        data[idx]     = Math.max(4, 14 - neg * 10);
+                        data[idx + 1] = Math.max(12, 42 - neg * 30);
+                        data[idx + 2] = Math.max(26, 85 - neg * 59);
+                    }
+                    data[idx + 3] = 255;
+                }
+            }
+
+            const tmpCanvas = document.createElement('canvas');
+            tmpCanvas.width = bw;
+            tmpCanvas.height = bh;
+            tmpCanvas.getContext('2d').putImageData(imgData, 0, 0);
+            ctx.imageSmoothingEnabled = true;
+            ctx.drawImage(tmpCanvas, 0, 0, w, h);
+
+            [
+                { x: s1x, label: 'S₁' },
+                { x: s2x, label: 'S₂' }
+            ].forEach(src => {
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.arc(src.x, sy, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Inter, sans-serif';
+                ctx.fillText(src.label, src.x - 7, sy + 20);
+            });
+        }
+
+        // Main Animation Loop
+        function animate(timestamp) {
+            if (!simState.lastTimestamp) simState.lastTimestamp = timestamp;
+            const dt = (timestamp - simState.lastTimestamp) / 1000;
+            simState.lastTimestamp = timestamp;
+            const clampedDt = Math.min(dt, 0.05);
+
+            if (simState.mode === 'phet') {
+                if (phetState.isRunning) {
+                    stepPhetPhysics(clampedDt * phetState.speedScale);
+                }
+                renderPhetTank();
+            } else {
+                if (simState.isPlaying) {
+                    simState.time += clampedDt;
+                }
+
+                const rect = canvasWrapper.getBoundingClientRect();
+                ctx.clearRect(0, 0, rect.width, rect.height);
+
+                if (simState.mode === 'single') {
+                    drawSingleWave(rect.width, rect.height);
+                } else {
+                    drawInterference(rect.width, rect.height);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // ==========================================
+        // 2B. PHET RIPPLE TANK ENGINE & INTERACTIONS
+        // ==========================================
+        const phetCanvas = document.getElementById('phetCanvas');
+        const phetCtx = phetCanvas.getContext('2d');
+        const phetTankWrapper = document.getElementById('phet-tank-wrapper');
+        const phetGraphCanvas = document.getElementById('phetGraphCanvas');
+        const phetGraphCtx = phetGraphCanvas.getContext('2d');
+        const phetProbeCanvas = document.getElementById('phetProbeCanvas');
+        const phetProbeCtx = phetProbeCanvas.getContext('2d');
+
+        function resizePhetCanvases() {
+            if (!phetTankWrapper) return;
+            const rect = phetTankWrapper.getBoundingClientRect();
+            if (rect.width > 0) {
+                phetCanvas.width = rect.width;
+                phetCanvas.height = rect.height;
+            }
+            if (phetGraphCanvas && !document.getElementById('phet-graph-box').classList.contains('hidden')) {
+                const gRect = phetGraphCanvas.getBoundingClientRect();
+                phetGraphCanvas.width = gRect.width || 380;
+                phetGraphCanvas.height = gRect.height || 96;
+            }
+        }
+        window.addEventListener('resize', resizePhetCanvases);
+
+        // PhET Sliders Listeners
+        function handlePhetFreqChange(e) {
+            phetState.freq = parseFloat(e.target.value);
+            document.getElementById('phet-disp-f').textContent = phetState.freq.toFixed(1) + ' Hz';
+        }
+        function handlePhetAmpChange(e) {
+            phetState.amp = parseFloat(e.target.value);
+            document.getElementById('phet-disp-A').textContent = phetState.amp + '%';
+        }
+
+        const phetSliderF = document.getElementById('phet-slider-f');
+        const phetSliderA = document.getElementById('phet-slider-A');
+        phetSliderF.addEventListener('input', handlePhetFreqChange);
+        phetSliderF.addEventListener('change', handlePhetFreqChange);
+        phetSliderA.addEventListener('input', handlePhetAmpChange);
+        phetSliderA.addEventListener('change', handlePhetAmpChange);
+
+        document.getElementById('phet-tape-len').addEventListener('input', (e) => {
+            const px = parseInt(e.target.value);
+            document.getElementById('phet-tape-strip').style.width = px + 'px';
+            document.getElementById('phet-tape-val').textContent = (px / 40).toFixed(1) + ' cm';
+        });
+        document.getElementById('phet-probe-pos').addEventListener('input', (e) => {
+            document.getElementById('phet-probe-dist').textContent = parseFloat(e.target.value).toFixed(1) + ' cm';
+        });
+
+        function setPhetEmissionMode(mode) {
+            phetState.emissionMode = mode;
+            const btnCont = document.getElementById('phet-btn-continuous');
+            const btnPulse = document.getElementById('phet-btn-pulse');
+            const label = document.getElementById('phet-emission-label');
+
+            if (mode === 'continuous') {
+                btnCont.className = "w-12 h-11 rounded-lg border-2 border-ocean-600 bg-white shadow-inner flex items-center justify-center transition";
+                btnPulse.className = "w-12 h-11 rounded-lg border border-slate-300 bg-slate-100 hover:bg-white flex items-center justify-center transition opacity-75 hover:opacity-100";
+                label.textContent = "Liên tục";
+            } else {
+                btnPulse.className = "w-12 h-11 rounded-lg border-2 border-ocean-600 bg-white shadow-inner flex items-center justify-center transition";
+                btnCont.className = "w-12 h-11 rounded-lg border border-slate-300 bg-slate-100 hover:bg-white flex items-center justify-center transition opacity-75 hover:opacity-100";
+                label.textContent = "Một xung";
+                phetState.faucetOpen = false;
+                updateFaucetButtonVisual();
+            }
+        }
+
+        function togglePhetFaucet() {
+            if (phetState.emissionMode === 'pulse') {
+                spawnPhetDroplet();
+                const btn = document.getElementById('phet-faucet-btn');
+                btn.classList.add('scale-90');
+                setTimeout(() => btn.classList.remove('scale-90'), 150);
+            } else {
+                phetState.faucetOpen = !phetState.faucetOpen;
+                if (phetState.faucetOpen) {
+                    phetState.dropTimer = 1 / phetState.freq;
+                }
+                updateFaucetButtonVisual();
+            }
+        }
+
+        function updateFaucetButtonVisual() {
+            const btn = document.getElementById('phet-faucet-btn');
+            const led = document.getElementById('phet-btn-led');
+            if (phetState.faucetOpen && phetState.emissionMode === 'continuous') {
+                btn.className = "absolute left-[46px] top-[11px] w-8 h-8 rounded-full bg-gradient-to-b from-lime-400 via-green-500 to-emerald-700 border-2 border-emerald-900 shadow-md ring-2 ring-lime-300 transition flex items-center justify-center cursor-pointer";
+                led.className = "w-2.5 h-2.5 rounded-full bg-white animate-ping";
+            } else {
+                btn.className = "absolute left-[46px] top-[11px] w-8 h-8 rounded-full bg-gradient-to-b from-emerald-600 to-emerald-900 border-2 border-slate-800 shadow-inner opacity-85 hover:opacity-100 transition flex items-center justify-center cursor-pointer";
+                led.className = "w-2 h-2 rounded-full bg-emerald-200/50";
+            }
+        }
+
+        function spawnPhetDroplet() {
+            if (phetState.amp <= 0) return;
+            phetState.drops.push({
+                y: 0,
+                vy: 140,
+                radius: 3 + (phetState.amp / 100) * 4.5
+            });
+        }
+
+        function setPhetView(view) {
+            phetState.view = view;
+        }
+
+        function setPhetSpeed(speed) {
+            phetState.speedScale = speed;
+        }
+
+        function togglePhetPlayPause() {
+            phetState.isRunning = !phetState.isRunning;
+            const icon = document.getElementById('phet-play-icon');
+            const dot = document.getElementById('phet-status-dot');
+            if (phetState.isRunning) {
+                icon.className = "fa-solid fa-pause text-base";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
+            } else {
+                icon.className = "fa-solid fa-play text-base ml-0.5";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+            }
+        }
+
+        function stepPhetFrame() {
+            if (phetState.isRunning) togglePhetPlayPause();
+            stepPhetPhysics(0.04);
+            renderPhetTank();
+        }
+
+        function togglePhetGraph() {
+            phetState.showGraph = document.getElementById('phet-chk-graph').checked;
+            const box = document.getElementById('phet-graph-box');
+            if (phetState.showGraph) {
+                box.classList.remove('hidden');
+                resizePhetCanvases();
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function togglePhetTool(toolName) {
+            const widget = document.getElementById(`phet-widget-${toolName}`);
+            const btn = document.getElementById(`tool-btn-${toolName}`);
+            const isHidden = widget.classList.contains('hidden');
+            if (isHidden) {
+                widget.classList.remove('hidden');
+                btn.classList.add('bg-white', 'border-ocean-500', 'shadow-sm');
+            } else {
+                widget.classList.add('hidden');
+                btn.classList.remove('bg-white', 'border-ocean-500', 'shadow-sm');
+            }
+        }
+
+        function togglePhetStopwatch() {
+            phetState.stopwatchRunning = !phetState.stopwatchRunning;
+            const btn = document.getElementById('phet-timer-start');
+            if (phetState.stopwatchRunning) {
+                btn.textContent = "Dừng";
+                btn.className = "py-1 rounded bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold";
+            } else {
+                btn.textContent = "Bắt đầu";
+                btn.className = "py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold";
+            }
+        }
+
+        function resetPhetStopwatch() {
+            phetState.stopwatchRunning = false;
+            phetState.stopwatchTime = 0;
+            document.getElementById('phet-timer-display').textContent = "00.00 s";
+            const btn = document.getElementById('phet-timer-start');
+            btn.textContent = "Bắt đầu";
+            btn.className = "py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold";
+        }
+
+        function resetPhetSimulation() {
+            phetState.isRunning = true;
+            phetState.speedScale = 1.0;
+            phetState.view = 'top';
+            phetState.emissionMode = 'continuous';
+            phetState.faucetOpen = true;
+            phetState.freq = 1.5;
+            phetState.amp = 75;
+            phetState.time = 0;
+            phetState.dropTimer = 0.5;
+            phetState.drops = [];
+            phetState.wavePulses = [];
+            phetState.probeHistory.fill(0);
+
+            document.getElementById('phet-slider-f').value = 1.5;
+            document.getElementById('phet-slider-A').value = 75;
+            document.getElementById('phet-disp-f').textContent = '1.5 Hz';
+            document.getElementById('phet-disp-A').textContent = '75%';
+            document.querySelector('input[name="phet-view"][value="top"]').checked = true;
+            document.querySelector('input[name="phet-speed"][value="1"]').checked = true;
+            document.getElementById('phet-play-icon').className = "fa-solid fa-pause text-base";
+
+            setPhetEmissionMode('continuous');
+            phetState.faucetOpen = true;
+            updateFaucetButtonVisual();
+            resetPhetStopwatch();
+        }
+
+        // Physics Step for PhET Ripple Tank
+        function stepPhetPhysics(dt) {
+            phetState.time += dt;
+
+            if (phetState.stopwatchRunning) {
+                phetState.stopwatchTime += dt;
+                document.getElementById('phet-timer-display').textContent = phetState.stopwatchTime.toFixed(2).padStart(5, '0') + " s";
+            }
+
+            if (phetState.emissionMode === 'continuous' && phetState.faucetOpen && phetState.amp > 0) {
+                phetState.dropTimer += dt;
+                const period = 1 / phetState.freq;
+                if (phetState.dropTimer >= period) {
+                    phetState.dropTimer = 0;
+                    spawnPhetDroplet();
+                }
+            }
+
+            const impactY = phetState.view === 'top' ? 28 : 130;
+            for (let i = phetState.drops.length - 1; i >= 0; i--) {
+                const d = phetState.drops[i];
+                d.y += d.vy * dt;
+                d.vy += 320 * dt;
+                if (d.y >= impactY) {
+                    phetState.wavePulses.push({
+                        birthTime: phetState.time,
+                        amp: phetState.amp / 100,
+                        freq: phetState.freq
+                    });
+                    phetState.drops.splice(i, 1);
+                }
+            }
+
+            const waveSpeedPx = 115;
+            phetState.wavePulses = phetState.wavePulses.filter(p => (phetState.time - p.birthTime) * waveSpeedPx < 650);
+
+            const probeDistCm = parseFloat(document.getElementById('phet-probe-pos').value || 2.5);
+            const probeDistPx = probeDistCm * 40;
+            const uProbe = evaluatePhetWaveHeight(probeDistPx);
+            phetState.probeHistory.push(uProbe);
+            if (phetState.probeHistory.length > 90) phetState.probeHistory.shift();
+        }
+
+        function evaluatePhetWaveHeight(r) {
+            const waveSpeedPx = 115;
+            let totalU = 0;
+
+            for (let i = 0; i < phetState.wavePulses.length; i++) {
+                const p = phetState.wavePulses[i];
+                const age = phetState.time - p.birthTime;
+                const centerR = age * waveSpeedPx;
+                const wavelengthPx = waveSpeedPx / p.freq;
+                const distFromFront = r - centerR;
+
+                const sigma = wavelengthPx * 0.42;
+                if (Math.abs(distFromFront) < sigma * 3.2) {
+                    const envelope = Math.exp(-(distFromFront * distFromFront) / (2 * sigma * sigma));
+                    const phase = (2 * Math.PI * distFromFront) / wavelengthPx;
+                    const attenuation = 1 / Math.sqrt(1 + r / 65);
+                    totalU += p.amp * envelope * Math.cos(phase) * attenuation;
+                }
+            }
+            return Math.max(-1.2, Math.min(1.2, totalU));
+        }
+
+        function renderPhetTank() {
+            const w = phetCanvas.width;
+            const h = phetCanvas.height;
+            if (w === 0 || h === 0) return;
+
+            const srcX = w * 0.34;
+            const srcY = h * 0.14;
+
+            if (phetState.view === 'top') {
+                const scale = 2;
+                const bw = Math.ceil(w / scale);
+                const bh = Math.ceil(h / scale);
+                const imgData = phetCtx.createImageData(bw, bh);
+                const data = imgData.data;
+
+                const sBx = srcX / scale;
+                const sBy = srcY / scale;
+
+                for (let y = 0; y < bh; y++) {
+                    const dy = y - sBy;
+                    const dy2 = dy * dy;
+                    for (let x = 0; x < bw; x++) {
+                        const dx = x - sBx;
+                        const r = Math.sqrt(dx * dx + dy2) * scale;
+                        const u = evaluatePhetWaveHeight(r);
+
+                        const idx = (y * bw + x) * 4;
+                        if (u >= 0) {
+                            data[idx]     = Math.min(255, 32 + u * 65);
+                            data[idx + 1] = Math.min(255, 62 + u * 165);
+                            data[idx + 2] = Math.min(255, 112 + u * 143);
+                        } else {
+                            const neg = Math.min(1, -u);
+                            data[idx]     = Math.max(8, 32 - neg * 24);
+                            data[idx + 1] = Math.max(15, 62 - neg * 47);
+                            data[idx + 2] = Math.max(28, 112 - neg * 84);
+                        }
+                        data[idx + 3] = 255;
+                    }
+                }
+
+                const tmp = document.createElement('canvas');
+                tmp.width = bw;
+                tmp.height = bh;
+                tmp.getContext('2d').putImageData(imgData, 0, 0);
+                phetCtx.imageSmoothingEnabled = true;
+                phetCtx.drawImage(tmp, 0, 0, w, h);
+
+                phetState.drops.forEach(d => {
+                    phetCtx.fillStyle = '#38bdf8';
+                    phetCtx.beginPath();
+                    phetCtx.arc(srcX, Math.min(srcY, d.y + 4), d.radius, 0, Math.PI * 2);
+                    phetCtx.fill();
+                    phetCtx.strokeStyle = '#e0f2fe';
+                    phetCtx.lineWidth = 1;
+                    phetCtx.stroke();
+                });
+
+            } else {
+                phetCtx.fillStyle = '#e2e8f0';
+                phetCtx.fillRect(0, 0, w, h);
+
+                const waterLevelY = h * 0.45;
+                const maxAmpPx = 42;
+
+                phetState.drops.forEach(d => {
+                    const dropY = (d.y / 130) * waterLevelY;
+                    phetCtx.fillStyle = '#0284c7';
+                    phetCtx.beginPath();
+                    phetCtx.arc(srcX, dropY, d.radius, 0, Math.PI * 2);
+                    phetCtx.fill();
+                });
+
+                const grad = phetCtx.createLinearGradient(0, waterLevelY - maxAmpPx, 0, h);
+                grad.addColorStop(0, '#0ea5e9');
+                grad.addColorStop(0.4, '#0369a1');
+                grad.addColorStop(1, '#1e3a8a');
+
+                phetCtx.fillStyle = grad;
+                phetCtx.beginPath();
+                phetCtx.moveTo(0, h);
+                for (let x = 0; x <= w; x += 2) {
+                    const r = Math.abs(x - srcX);
+                    const u = evaluatePhetWaveHeight(r);
+                    const y = waterLevelY - u * maxAmpPx;
+                    phetCtx.lineTo(x, y);
+                }
+                phetCtx.lineTo(w, h);
+                phetCtx.closePath();
+                phetCtx.fill();
+
+                phetCtx.strokeStyle = '#bae6fd';
+                phetCtx.lineWidth = 2.5;
+                phetCtx.beginPath();
+                for (let x = 0; x <= w; x += 2) {
+                    const r = Math.abs(x - srcX);
+                    const u = evaluatePhetWaveHeight(r);
+                    const y = waterLevelY - u * maxAmpPx;
+                    if (x === 0) phetCtx.moveTo(x, y);
+                    else phetCtx.lineTo(x, y);
+                }
+                phetCtx.stroke();
+            }
+
+            if (phetState.showGraph) {
+                const gw = phetGraphCanvas.width;
+                const gh = phetGraphCanvas.height;
+                phetGraphCtx.clearRect(0, 0, gw, gh);
+
+                const midY = gh / 2;
+                phetGraphCtx.strokeStyle = '#94a3b8';
+                phetGraphCtx.setLineDash([4, 4]);
+                phetGraphCtx.beginPath();
+                phetGraphCtx.moveTo(0, midY);
+                phetGraphCtx.lineTo(gw, midY);
+                phetGraphCtx.stroke();
+                phetGraphCtx.setLineDash([]);
+
+                phetGraphCtx.strokeStyle = '#0284c7';
+                phetGraphCtx.lineWidth = 2.5;
+                phetGraphCtx.beginPath();
+                for (let gx = 0; gx <= gw; gx += 2) {
+                    const r = (gx / gw) * (w * 0.72);
+                    const u = evaluatePhetWaveHeight(r);
+                    const gy = midY - u * (gh * 0.38);
+                    if (gx === 0) phetGraphCtx.moveTo(gx, gy);
+                    else phetGraphCtx.lineTo(gx, gy);
+                }
+                phetGraphCtx.stroke();
+            }
+
+            if (!document.getElementById('phet-widget-probe').classList.contains('hidden')) {
+                const pw = phetProbeCanvas.width;
+                const ph = phetProbeCanvas.height;
+                phetProbeCtx.clearRect(0, 0, pw, ph);
+
+                phetProbeCtx.strokeStyle = '#334155';
+                phetProbeCtx.beginPath();
+                phetProbeCtx.moveTo(0, ph / 2);
+                phetProbeCtx.lineTo(pw, ph / 2);
+                phetProbeCtx.stroke();
+
+                phetProbeCtx.strokeStyle = '#38bdf8';
+                phetProbeCtx.lineWidth = 2;
+                phetProbeCtx.beginPath();
+                const hist = phetState.probeHistory;
+                for (let i = 0; i < hist.length; i++) {
+                    const px = (i / (hist.length - 1)) * pw;
+                    const py = (ph / 2) - hist[i] * (ph * 0.4);
+                    if (i === 0) phetProbeCtx.moveTo(px, py);
+                    else phetProbeCtx.lineTo(px, py);
+                }
+                phetProbeCtx.stroke();
+            }
+        }
+
+        // Make floating tools draggable (mouse + touch support)
+        function makeDraggable(el) {
+            let isDragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+            const onDown = (clientX, clientY, target) => {
+                if (target.tagName === 'INPUT' || target.tagName === 'BUTTON' || target.closest('button')) return;
+                isDragging = true;
+                startX = clientX;
+                startY = clientY;
+                origLeft = el.offsetLeft;
+                origTop = el.offsetTop;
+            };
+
+            const onMove = (clientX, clientY) => {
+                if (!isDragging) return;
+                el.style.left = (origLeft + clientX - startX) + 'px';
+                el.style.top = (origTop + clientY - startY) + 'px';
+                el.style.bottom = 'auto';
+            };
+
+            el.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY, e.target));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', () => { isDragging = false; });
+
+            el.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY, e.target);
+            }, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (isDragging && e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchend', () => { isDragging = false; });
+        }
+
+        makeDraggable(document.getElementById('phet-widget-tape'));
+        makeDraggable(document.getElementById('phet-widget-timer'));
+        makeDraggable(document.getElementById('phet-widget-probe'));
+
+        // Initialize Simulation on Window Load
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            resizePhetCanvases();
+            updatePhysicsReadouts();
+            updateFaucetButtonVisual();
+            renderQuestions();
+            requestAnimationFrame(animate);
+        });
+
+
+        // ==========================================
+        // 3. INTERACTIVE QUIZ & EXERCISE SYSTEM
+        // ==========================================
+        const mcqData = [
+            {
+                id: 'mcq-1',
+                level: 'Nhận biết',
+                question: 'Khi có sóng cơ học lan truyền trên mặt nước, các phần tử nước ở bề mặt sẽ chuyển động như thế nào?',
+                options: [
+                    'Bị cuốn trôi theo phương truyền sóng cùng với năng lượng sóng.',
+                    'Dao động tại chỗ quanh vị trí cân bằng theo quỹ đạo tròn nhỏ (hoặc gần đúng theo phương thẳng đứng).',
+                    'Chỉ dao động dọc theo phương nằm ngang trùng với phương truyền sóng.',
+                    'Đứng yên hoàn toàn, chỉ có biến dạng mặt nước di chuyển.'
+                ],
+                correctIndex: 1,
+                explanation: 'Trong quá trình truyền sóng cơ học, các phần tử môi trường chỉ dao động tại chỗ quanh vị trí cân bằng của chúng, không bị truyền đi theo sóng; chỉ có pha dao động và năng lượng sóng được truyền đi.'
+            },
+            {
+                id: 'mcq-2',
+                level: 'Nhận biết',
+                question: 'Bước sóng $\\lambda$ của sóng mặt nước là khoảng cách giữa hai điểm:',
+                options: [
+                    'bất kì trên mặt nước dao động cùng pha với nhau.',
+                    'gần nhau nhất trên cùng một phương truyền sóng dao động ngược pha với nhau.',
+                    'gần nhau nhất trên cùng một phương truyền sóng dao động cùng pha với nhau.',
+                    'dao động với biên độ cực đại trong vùng giao thoa.'
+                ],
+                correctIndex: 2,
+                explanation: 'Theo định nghĩa chuẩn trong SGK Vật lí 11: Bước sóng $\\lambda$ là quãng đường sóng truyền đi trong một chu kì, hoặc là khoảng cách ngắn nhất giữa hai điểm trên cùng một phương truyền sóng dao động cùng pha.'
+            },
+            {
+                id: 'mcq-3',
+                level: 'Thông hiểu',
+                question: 'Một sóng mặt nước truyền từ vùng nước sâu vào vùng nước nông hơn thì đại lượng nào sau đây của sóng <strong>không thay đổi</strong>?',
+                options: [
+                    'Tốc độ truyền sóng $v$.',
+                    'Bước sóng $\\lambda$.',
+                    'Tần số sóng $f$.',
+                    'Biên độ sóng $A$.'
+                ],
+                correctIndex: 2,
+                explanation: 'Tần số sóng $f$ chỉ phụ thuộc vào nguồn phát dao động nên luôn không đổi khi sóng truyền qua các môi trường khác nhau. Khi vào vùng nước nông, tốc độ $v$ giảm nên bước sóng $\\lambda = v/f$ cũng giảm theo.'
+            },
+            {
+                id: 'mcq-4',
+                level: 'Thông hiểu',
+                question: 'Một sóng ngang truyền trên mặt nước với phương trình $u = 4\\cos(20\\pi t - 0,5\\pi x)\\text{ (cm)}$, trong đó $x$ tính bằng $\\text{cm}$, $t$ tính bằng $\\text{s}$. Tốc độ truyền sóng trên mặt nước là:',
+                options: [
+                    '$40\\text{ cm/s}$.',
+                    '$20\\text{ cm/s}$.',
+                    '$10\\text{ cm/s}$.',
+                    '$4\\text{ cm/s}$.'
+                ],
+                correctIndex: 0,
+                explanation: 'So sánh với phương trình chuẩn $u = A\\cos\\left(\\omega t - \\dfrac{2\\pi x}{\\lambda}\\right)$, ta có: $\\omega = 20\\pi\\text{ rad/s}$ và $\\dfrac{2\\pi}{\\lambda} = 0,5\\pi \\Rightarrow \\lambda = 4\\text{ cm}$. Tần số $f = \\dfrac{\\omega}{2\\pi} = 10\\text{ Hz}$. Vậy tốc độ truyền sóng $v = \\lambda f = 4 \\times 10 = 40\\text{ cm/s}$.'
+            },
+            {
+                id: 'mcq-5',
+                level: 'Vận dụng',
+                question: 'Một người quan sát một chiếc phao nổi trên mặt biển thấy nó nhô lên cao 6 lần trong 15 giây. Khoảng cách giữa hai đỉnh sóng liên tiếp là $3\\text{ m}$. Tốc độ truyền sóng biển là:',
+                options: [
+                    '$1,2\\text{ m/s}$.',
+                    '$1,0\\text{ m/s}$.',
+                    '$0,8\\text{ m/s}$.',
+                    '$1,5\\text{ m/s}$.'
+                ],
+                correctIndex: 1,
+                explanation: 'Phao nhô lên cao 6 lần liên tiếp tương ứng với thực hiện được $6 - 1 = 5$ chu kì dao động. Do đó: $5T = 15\\text{ s} \\Rightarrow T = 3\\text{ s}$. Khoảng cách giữa 2 đỉnh sóng liên tiếp là $\\lambda = 3\\text{ m}$. Tốc độ truyền sóng: $v = \\dfrac{\\lambda}{T} = \\dfrac{3}{3} = 1,0\\text{ m/s}$.'
+            },
+            {
+                id: 'mcq-6',
+                level: 'Vận dụng',
+                question: 'Trong thí nghiệm giao thoa sóng trên mặt nước với hai nguồn kết hợp $S_1, S_2$ dao động cùng pha, có bước sóng $\\lambda = 2\\text{ cm}$. Điểm $M$ trên mặt nước cách $S_1, S_2$ lần lượt là $d_1 = 15\\text{ cm}$ và $d_2 = 20\\text{ cm}$ sẽ:',
+                options: [
+                    'dao động với biên độ cực đại, thuộc vân cực đại bậc 2.',
+                    'dao động với biên độ cực đại, thuộc vân cực đại bậc 3.',
+                    'đứng yên, thuộc vân cực tiểu thứ 3.',
+                    'đứng yên, thuộc vân cực tiểu thứ 2.'
+                ],
+                correctIndex: 2,
+                explanation: 'Ta xét tỉ số hiệu đường đi trên bước sóng: $\\dfrac{d_2 - d_1}{\\lambda} = \\dfrac{20 - 15}{2} = 2,5 = 2 + \\dfrac{1}{2}$. Vì hiệu đường đi bằng một số bán nguyên lần bước sóng ($k = 2$), tại $M$ có cực tiểu giao thoa (đứng yên), ứng với vân cực tiểu thứ $k + 1 = 3$ kể từ đường trung trực.'
+            }
+        ];
+
+        const essayData = [
+            {
+                id: 'essay-1',
+                level: 'Bài tập 1 • Thông hiểu & Vận dụng',
+                question: 'Tại điểm $O$ trên mặt nước phẳng lặng, người ta đặt một nguồn dao động điều hòa theo phương thẳng đứng với tần số $f = 25\\text{ Hz}$, biên độ $A = 2\\text{ cm}$. Biết tốc độ truyền sóng trên mặt nước là $v = 100\\text{ cm/s}$. Chọn gốc thời gian $t = 0$ lúc nguồn $O$ đi qua vị trí cân bằng theo chiều dương.<br><strong>a)</strong> Tính chu kì $T$ và bước sóng $\\lambda$.<br><strong>b)</strong> Viết phương trình sóng tại điểm $M$ trên mặt nước cách $O$ một khoảng $x = 11\\text{ cm}$ (coi biên độ sóng không đổi khi truyền đi).',
+                answer: `
+                    <p class="mb-2"><strong>a) Tính chu kì và bước sóng:</strong></p>
+                    <ul class="list-disc pl-5 mb-3 space-y-1">
+                        <li>Chu kì sóng: $T = \\dfrac{1}{f} = \\dfrac{1}{25} = 0,04\\text{ s}$.</li>
+                        <li>Bước sóng: $\\lambda = \\dfrac{v}{f} = \\dfrac{100}{25} = 4\\text{ cm}$.</li>
+                    </ul>
+                    <p class="mb-2"><strong>b) Phương trình sóng tại $M$:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Tần số góc: $\\omega = 2\\pi f = 2\\pi \\cdot 25 = 50\\pi\\text{ (rad/s)}$.</li>
+                        <li>Tại $t = 0$, nguồn $O$ qua VTCB theo chiều dương $\\Rightarrow \\varphi_0 = -\\dfrac{\\pi}{2}\\text{ rad}$. Phương trình tại nguồn $O$: $u_O = 2\\cos\\left(50\\pi t - \\dfrac{\\pi}{2}\\right)\\text{ (cm)}$.</li>
+                        <li>Phương trình sóng tại điểm $M$ cách $O$ đoạn $x = 11\\text{ cm}$:
+                        $$u_M = 2\\cos\\left(50\\pi t - \\frac{2\\pi \\cdot 11}{4} - \\frac{\\pi}{2}\\right) = 2\\cos\\left(50\\pi t - 6\\pi\\right) = 2\\cos(50\\pi t)\\text{ (cm)}$$
+                        (với điều kiện $t \\ge \\dfrac{x}{v} = 0,11\\text{ s}$).</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'essay-2',
+                level: 'Bài tập 2 • Vận dụng độ lệch pha',
+                question: 'Trên mặt nước có một sóng hình sin đang lan truyền với tần số $f = 10\\text{ Hz}$. Hai điểm $A$ và $B$ nằm trên cùng một phương truyền sóng cách nhau $15\\text{ cm}$ luôn dao động <strong>ngược pha</strong> với nhau. Biết tốc độ truyền sóng nằm trong khoảng từ $55\\text{ cm/s}$ đến $80\\text{ cm/s}$. Tính tốc độ truyền sóng $v$ và bước sóng $\\lambda$.',
+                answer: `
+                    <p class="mb-2"><strong>Giải chi tiết:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li>Độ lệch pha giữa hai điểm $A, B$ cách nhau $d = 15\\text{ cm}$ trên cùng phương truyền sóng là: $\\Delta\\varphi = \\dfrac{2\\pi d}{\\lambda}$.</li>
+                        <li>Vì $A$ và $B$ dao động ngược pha nên:
+                        $$\\Delta\\varphi = (2k + 1)\\pi \\Leftrightarrow \\frac{2\\pi d}{\\lambda} = (2k + 1)\\pi \\Rightarrow \\lambda = \\frac{2d}{2k + 1} = \\frac{30}{2k + 1}\\text{ (cm)}$$
+                        (với $k = 0, 1, 2, \\dots$).</li>
+                        <li>Tốc độ truyền sóng: $v = \\lambda f = \\dfrac{300}{2k + 1}\\text{ (cm/s)}$.</li>
+                        <li>Theo đề bài: $55 < v < 80 \\Leftrightarrow 55 < \\dfrac{300}{2k + 1} < 80 \\Leftrightarrow 3,75 < 2k + 1 < 5,45 \\Leftrightarrow 1,375 < k < 2,225$.</li>
+                        <li>Vì $k$ là số nguyên nên chọn $k = 2$.</li>
+                        <li>Suy ra: $v = \\dfrac{300}{2(2) + 1} = 60\\text{ cm/s}$ và $\\lambda = \\dfrac{60}{10} = 6\\text{ cm}$.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 'essay-3',
+                level: 'Bài tập 3 • Giao thoa sóng mặt nước',
+                question: 'Ở mặt thoáng của một chất lỏng có hai nguồn sóng kết hợp $S_1$ và $S_2$ cách nhau $20\\text{ cm}$, dao động theo phương thẳng đứng với cùng phương trình $u_1 = u_2 = 3\\cos(40\\pi t)\\text{ (mm)}$. Biết tốc độ truyền sóng trên mặt chất lỏng là $v = 60\\text{ cm/s}$. Tính số đường cực đại giao thoa và số đường cực tiểu giao thoa quan sát được trên đoạn thẳng nối $S_1S_2$.',
+                answer: `
+                    <p class="mb-2"><strong>Giải chi tiết:</strong></p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li>Tần số sóng: $f = \\dfrac{\\omega}{2\\pi} = \\dfrac{40\\pi}{2\\pi} = 20\\text{ Hz}$.</li>
+                        <li>Bước sóng: $\\lambda = \\dfrac{v}{f} = \\dfrac{60}{20} = 3\\text{ cm}$.</li>
+                        <li><strong>Số đường cực đại giao thoa</strong> trên đoạn $S_1S_2$ (không tính 2 nguồn) thỏa mãn:
+                        $$-\\frac{S_1S_2}{\\lambda} < k < \\frac{S_1S_2}{\\lambda} \\Leftrightarrow -\\frac{20}{3} < k < \\frac{20}{3} \\Leftrightarrow -6,67 < k < 6,67$$
+                        Các giá trị nguyên của $k$: $k \\in \\{-6; -5; \\dots; 5; 6\\} \\Rightarrow$ Có <strong>13 đường cực đại</strong>.</li>
+                        <li><strong>Số đường cực tiểu giao thoa</strong> trên đoạn $S_1S_2$ thỏa mãn:
+                        $$-\\frac{S_1S_2}{\\lambda} - 0,5 < k < \\frac{S_1S_2}{\\lambda} - 0,5 \\Leftrightarrow -7,17 < k < 6,17$$
+                        Các giá trị nguyên của $k$: $k \\in \\{-7; -6; \\dots; 5; 6\\} \\Rightarrow$ Có <strong>14 đường cực tiểu</strong>.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        let userSelections = {};
+        let allAnswersVisible = false;
+
+        function renderQuestions() {
+            const mcqContainer = document.getElementById('mcq-container');
+            mcqContainer.innerHTML = mcqData.map((item, idx) => {
+                const letters = ['A', 'B', 'C', 'D'];
+                const optionsHtml = item.options.map((opt, optIdx) => `
+                    <button 
+                        id="${item.id}-opt-${optIdx}"
+                        onclick="selectMcqOption('${item.id}', ${optIdx})"
+                        class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-ocean-400 hover:bg-ocean-50/50 transition flex items-start gap-3 text-sm group"
+                    >
+                        <span id="${item.id}-badge-${optIdx}" class="w-6 h-6 rounded-full bg-slate-100 group-hover:bg-ocean-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="text-slate-700 leading-snug">${opt}</span>
+                    </button>
+                `).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="font-bold text-ocean-800 text-sm">Câu ${idx + 1}</span>
+                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ocean-50 text-ocean-700 border border-ocean-200">${item.level}</span>
+                            </div>
+                            <p class="text-slate-800 font-medium text-sm sm:text-base mb-4 leading-relaxed">${item.question}</p>
+                            <div class="space-y-2 mb-4">
+                                ${optionsHtml}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                                <span id="${item.id}-feedback" class="text-xs font-bold"></span>
+                                <button onclick="toggleSingleAnswer('${item.id}-sol', this)" class="text-xs font-semibold text-ocean-600 hover:text-ocean-800 bg-ocean-50 hover:bg-ocean-100 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 ml-auto">
+                                    <i class="fa-solid fa-eye"></i> <span>Xem đáp án & lời giải</span>
+                                </button>
+                            </div>
+                            <div id="${item.id}-sol" class="answer-box hidden mt-3 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <div class="font-bold text-emerald-800 mb-1">
+                                    <i class="fa-solid fa-circle-check mr-1"></i>Đáp án đúng: ${letters[item.correctIndex]}
+                                </div>
+                                <p>${item.explanation}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const essayContainer = document.getElementById('essay-container');
+            essayContainer.innerHTML = essayData.map((item) => `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${item.level}</span>
+                        <button onclick="toggleSingleAnswer('${item.id}-sol', this)" class="text-xs font-semibold text-tealwave-700 hover:text-tealwave-900 bg-teal-50 hover:bg-teal-100 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-eye"></i> <span>Hiện đáp án</span>
+                        </button>
+                    </div>
+                    <div class="text-slate-800 text-sm sm:text-base leading-relaxed">
+                        ${item.question}
+                    </div>
+                    <div id="${item.id}-sol" class="answer-box hidden mt-4 p-4 rounded-xl bg-slate-50 border-l-4 border-tealwave-600 text-sm text-slate-700 leading-relaxed">
+                        ${item.answer}
+                    </div>
+                </div>
+            `).join('');
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        function selectMcqOption(questionId, selectedIdx) {
+            const qObj = mcqData.find(q => q.id === questionId);
+            if (!qObj) return;
+
+            userSelections[questionId] = selectedIdx;
+            const isCorrect = (selectedIdx === qObj.correctIndex);
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`${questionId}-opt-${i}`);
+                const badge = document.getElementById(`${questionId}-badge-${i}`);
+                btn.className = "w-full text-left p-3 rounded-xl border border-slate-200 hover:border-ocean-400 hover:bg-ocean-50/50 transition flex items-start gap-3 text-sm group";
+                badge.className = "w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition";
+            }
+
+            const chosenBtn = document.getElementById(`${questionId}-opt-${selectedIdx}`);
+            const chosenBadge = document.getElementById(`${questionId}-badge-${selectedIdx}`);
+            const feedbackEl = document.getElementById(`${questionId}-feedback`);
+
+            if (isCorrect) {
+                chosenBtn.className = "w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 transition flex items-start gap-3 text-sm";
+                chosenBadge.className = "w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5";
+                feedbackEl.innerHTML = `<span class="text-emerald-600"><i class="fa-solid fa-check-circle mr-1"></i>Chính xác!</span>`;
+            } else {
+                chosenBtn.className = "w-full text-left p-3 rounded-xl border-2 border-rose-500 bg-rose-50 transition flex items-start gap-3 text-sm";
+                chosenBadge.className = "w-6 h-6 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5";
+                feedbackEl.innerHTML = `<span class="text-rose-600"><i class="fa-solid fa-circle-xmark mr-1"></i>Chưa đúng, thử lại hoặc xem lời giải!</span>`;
+            }
+
+            updateScoreBoard();
+        }
+
+        function updateScoreBoard() {
+            const answeredCount = Object.keys(userSelections).length;
+            let correctCount = 0;
+            mcqData.forEach(q => {
+                if (userSelections[q.id] === q.correctIndex) {
+                    correctCount++;
+                }
+            });
+            document.getElementById('mcq-answered').textContent = answeredCount;
+            document.getElementById('mcq-score').textContent = correctCount;
+        }
+
+        function toggleSingleAnswer(solId, btnEl) {
+            const box = document.getElementById(solId);
+            const isHidden = box.classList.contains('hidden');
+            const isMcq = solId.startsWith('mcq');
+
+            if (isHidden) {
+                box.classList.remove('hidden');
+                btnEl.innerHTML = `<i class="fa-solid fa-eye-slash"></i> <span>${isMcq ? 'Ẩn lời giải' : 'Ẩn đáp án'}</span>`;
+            } else {
+                box.classList.add('hidden');
+                btnEl.innerHTML = `<i class="fa-solid fa-eye"></i> <span>${isMcq ? 'Xem đáp án & lời giải' : 'Hiện đáp án'}</span>`;
+            }
+        }
+
+        function toggleAllAnswers() {
+            allAnswersVisible = !allAnswersVisible;
+            const boxes = document.querySelectorAll('.answer-box');
+            const masterIcon = document.getElementById('icon-toggle-all');
+            const masterText = document.getElementById('text-toggle-all');
+
+            boxes.forEach(box => {
+                const btn = box.parentElement.querySelector('button[onclick^="toggleSingleAnswer"]');
+                const isMcq = box.id.startsWith('mcq');
+                if (allAnswersVisible) {
+                    box.classList.remove('hidden');
+                    if (btn) btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i> <span>${isMcq ? 'Ẩn lời giải' : 'Ẩn đáp án'}</span>`;
+                } else {
+                    box.classList.add('hidden');
+                    if (btn) btn.innerHTML = `<i class="fa-solid fa-eye"></i> <span>${isMcq ? 'Xem đáp án & lời giải' : 'Hiện đáp án'}</span>`;
+                }
+            });
+
+            if (allAnswersVisible) {
+                masterIcon.className = "fa-solid fa-eye-slash";
+                masterText.textContent = "Ẩn tất cả đáp án";
+            } else {
+                masterIcon.className = "fa-solid fa-eye";
+                masterText.textContent = "Hiện tất cả đáp án";
+            }
+        }
+
+        function resetQuiz() {
+            userSelections = {};
+            allAnswersVisible = false;
+            document.getElementById('icon-toggle-all').className = "fa-solid fa-eye";
+            document.getElementById('text-toggle-all').textContent = "Hiện tất cả đáp án";
+            updateScoreBoard();
+            renderQuestions();
+        }
+    </script>
+</body>
+</html>
